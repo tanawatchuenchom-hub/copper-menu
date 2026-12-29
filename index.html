@@ -46,8 +46,16 @@
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-      background-color: #f7f2e8;
+      background-color: #fdfbf7;
       color: #1c1917;
+    }
+    /* Mobile-friendly horizontal scroll for profile tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     @media print {
       @page {
@@ -97,51 +105,49 @@
           Menu Checklist ครบทั้ง 86 รายการ (รวมไอศกรีม 7 รส) — ค้นหา จดบันทึก และพิมพ์ A4 แนวนอนได้ทันที
         </p>
       </div>
-
-      <!-- Action Buttons (Hidden on Print) -->
-      <div class="flex flex-wrap items-center gap-2.5 no-print">
-        <button
-          id="btn-pick-folder"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-charcoal-950 text-sm font-semibold shadow-md transition active:scale-95"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
-          </svg>
-          เลือกโฟลเดอร์รูปภาพ
-        </button>
-
-        <button
-          id="btn-download-json"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-950 border border-copper-400/40 text-copper-200 text-sm font-medium transition active:scale-95"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-          </svg>
-          Download JSON Mapping
-        </button>
-
-        <button
-          id="btn-print"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-copper-500 hover:bg-copper-600 text-white text-sm font-medium shadow-md transition active:scale-95"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
-          </svg>
-          พิมพ์ / PDF
-        </button>
-
-        <button
-          id="btn-reset"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-900/60 hover:bg-red-800 border border-red-400/30 text-red-100 text-sm font-medium transition active:scale-95"
-        >
-          ล้างข้อมูล
-        </button>
-      </div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Profile / Bookmark Switcher (Hidden on Print) -->
+    <section class="bg-white rounded-2xl p-3 sm:p-4 border border-copper-200 shadow-sm space-y-2.5 no-print">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-copper-700 bg-copper-50 border border-copper-200 px-2.5 py-1 rounded-xl">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+          </svg>
+          โปรไฟล์ / Bookmark
+        </span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-share-profile"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition active:scale-95"
+            title="คัดลอกลิงก์แชร์โปรไฟล์นี้ให้คนอื่น"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+            </svg>
+            แชร์ลิงก์
+          </button>
+          <button
+            id="btn-add-profile"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-copper-500 hover:bg-copper-600 text-white text-xs font-semibold shadow-sm transition active:scale-95"
+          >
+            + เพิ่มคนใหม่
+          </button>
+          <button
+            id="btn-delete-profile"
+            class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-medium transition active:scale-95"
+            title="ลบโปรไฟล์ปัจจุบัน"
+          >
+            ลบ
+          </button>
+        </div>
+      </div>
+      <div id="profile-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1"></div>
+    </section>
 
     <!-- Stats Cards (Hidden on Print) -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 no-print">
@@ -164,7 +170,7 @@
     </section>
 
     <!-- Controls Toolbar (Hidden on Print) -->
-    <section class="bg-white rounded-2xl p-4 border border-copper-200/80 shadow-sm no-print">
+    <section class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-copper-200/90 shadow-md no-print">
       <div class="flex flex-col lg:flex-row gap-3">
         <!-- Search -->
         <div class="relative flex-1">
@@ -279,14 +285,39 @@
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-copper-200">
       <h3 class="text-lg font-bold text-charcoal-900">ยืนยันการล้างข้อมูล?</h3>
       <p class="text-sm text-charcoal-800/70 mt-2">
-        การกระทำนี้จะลบเครื่องหมายเช็กลิสต์ บันทึกส่วนตัว และรูปภาพที่แนบเองทั้งหมดในเบราว์เซอร์นี้
+        การกระทำนี้จะลบเครื่องหมายเช็กลิสต์ บันทึกส่วนตัว และรูปภาพที่แนบเองทั้งหมดของโปรไฟล์ <strong id="reset-profile-name" class="text-copper-700"></strong>
       </p>
       <div class="mt-5 flex justify-end gap-2.5">
         <button id="btn-cancel-reset" class="px-4 py-2 rounded-xl border border-copper-200 text-sm font-medium text-charcoal-800 hover:bg-cream-100 transition">
           ยกเลิก
         </button>
         <button id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-sm font-medium text-white transition">
-          ล้างข้อมูลทั้งหมด
+          ล้างข้อมูลโปรไฟล์นี้
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Profile Modal -->
+  <div id="add-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-copper-200">
+      <h3 class="text-lg font-bold text-charcoal-900">สร้าง Bookmark / โปรไฟล์ใหม่</h3>
+      <p class="text-xs text-charcoal-800/65 mt-1">
+        แยกการติ๊ก (อยากกิน / กินแล้ว / ต้องซ้ำ) และบันทึกส่วนตัวสำหรับแต่ละคนในเครื่องเดียวกัน
+      </p>
+      <input
+        id="new-profile-name"
+        type="text"
+        maxlength="30"
+        placeholder="เช่น แฟน, เพื่อน, แม่, พี่ชาย..."
+        class="mt-4 w-full px-3.5 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
+      />
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="btn-cancel-add-profile" class="px-4 py-2 rounded-xl border border-copper-200 text-sm font-medium text-charcoal-800 hover:bg-cream-100 transition">
+          ยกเลิก
+        </button>
+        <button id="btn-confirm-add-profile" class="px-4 py-2 rounded-xl bg-copper-500 hover:bg-copper-600 text-sm font-semibold text-white transition">
+          สร้างโปรไฟล์
         </button>
       </div>
     </div>
@@ -441,29 +472,153 @@
     ];
 
     const STORAGE_KEY = 'copper_buffet_checklist_2026_v1';
+    const PROFILES_STORAGE_KEY = 'copper_buffet_profiles_2026_v1';
 
-    let userState = loadState();
+    let profilesStore = loadProfilesStore();
+    let userState = getCurrentProfileState();
     let currentView = 'grid';
     let uploadTargetId = null;
     let imageBasePath = 'images/';
     let localFolderMap = {};
     let toastTimer = null;
 
-    function loadState() {
+    function loadProfilesStore() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
+        const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0 && parsed.data) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+
+      // Migrate legacy single-user state if available
+      let legacyData = {};
+      try {
+        const oldRaw = localStorage.getItem(STORAGE_KEY);
+        if (oldRaw) legacyData = JSON.parse(oldRaw) || {};
+      } catch (e) {}
+
+      const defaultStore = {
+        activeId: 'p_default',
+        profiles: [{ id: 'p_default', name: 'ของฉัน' }],
+        data: { p_default: legacyData }
+      };
+      try {
+        localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(defaultStore));
+      } catch (e) {}
+      return defaultStore;
     }
 
-    function saveState() {
+    function saveProfilesStore() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+        localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profilesStore));
       } catch (e) {
         showToast('พื้นที่จัดเก็บเต็ม ไม่สามารถบันทึกรูปขนาดใหญ่ได้');
       }
+    }
+
+    function getCurrentProfile() {
+      return profilesStore.profiles.find((p) => p.id === profilesStore.activeId) || profilesStore.profiles[0];
+    }
+
+    function getCurrentProfileState() {
+      const profile = getCurrentProfile();
+      if (!profilesStore.data[profile.id]) {
+        profilesStore.data[profile.id] = {};
+      }
+      return profilesStore.data[profile.id];
+    }
+
+    function saveState() {
+      const profile = getCurrentProfile();
+      profilesStore.data[profile.id] = userState;
+      saveProfilesStore();
+    }
+
+    function switchProfile(id) {
+      if (profilesStore.activeId === id) return;
+      profilesStore.activeId = id;
+      userState = getCurrentProfileState();
+      saveProfilesStore();
+      renderProfiles();
+      updateStats();
+      render();
+      const profile = getCurrentProfile();
+      showToast('สลับไปที่โปรไฟล์: ' + profile.name);
+    }
+
+    function renderProfiles() {
+      const tabs = document.getElementById('profile-tabs');
+      if (!tabs) return;
+      tabs.innerHTML = profilesStore.profiles.map((p) => {
+        const isActive = p.id === profilesStore.activeId;
+        return `<button
+          type="button"
+          onclick="switchProfile('${p.id}')"
+          class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 ${isActive ? 'bg-charcoal-900 text-copper-200 border-charcoal-900 shadow-sm' : 'bg-cream-50 text-charcoal-800 border-copper-200 hover:bg-copper-50'}"
+        >${escapeHtml(p.name)}</button>`;
+      }).join('');
+
+      const delBtn = document.getElementById('btn-delete-profile');
+      if (delBtn) {
+        if (profilesStore.profiles.length > 1) {
+          delBtn.classList.remove('hidden');
+        } else {
+          delBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    function openAddProfileModal() {
+      const input = document.getElementById('new-profile-name');
+      input.value = '';
+      const modal = document.getElementById('add-profile-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeAddProfileModal() {
+      const modal = document.getElementById('add-profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmAddProfile() {
+      const input = document.getElementById('new-profile-name');
+      const name = input.value.trim();
+      if (!name) {
+        showToast('กรุณาใส่ชื่อโปรไฟล์ก่อนครับ');
+        input.focus();
+        return;
+      }
+      const newId = 'p_' + Date.now();
+      profilesStore.profiles.push({ id: newId, name });
+      profilesStore.data[newId] = {};
+      profilesStore.activeId = newId;
+      userState = profilesStore.data[newId];
+      saveProfilesStore();
+      closeAddProfileModal();
+      renderProfiles();
+      updateStats();
+      render();
+      showToast('สร้างโปรไฟล์ "' + name + '" แล้ว');
+    }
+
+    function deleteCurrentProfile() {
+      if (profilesStore.profiles.length <= 1) return;
+      const current = getCurrentProfile();
+      profilesStore.profiles = profilesStore.profiles.filter((p) => p.id !== current.id);
+      delete profilesStore.data[current.id];
+      profilesStore.activeId = profilesStore.profiles[0].id;
+      userState = getCurrentProfileState();
+      saveProfilesStore();
+      renderProfiles();
+      updateStats();
+      render();
+      showToast('ลบโปรไฟล์ "' + current.name + '" แล้ว');
     }
 
     function getItemState(id) {
@@ -840,14 +995,16 @@
       e.target.value = '';
     });
 
-    document.getElementById('btn-print').addEventListener('click', () => {
-      window.print();
-    });
+    // Optional toolbar buttons (safely checked in case removed from header)
+    const btnPrint = document.getElementById('btn-print');
+    if (btnPrint) btnPrint.addEventListener('click', () => window.print());
 
-    // Folder Picker (webkitdirectory) to load unzipped copper_menu_images.zip directly
-    document.getElementById('btn-pick-folder').addEventListener('click', () => {
-      document.getElementById('folder-upload-input').click();
-    });
+    const btnPickFolder = document.getElementById('btn-pick-folder');
+    if (btnPickFolder) {
+      btnPickFolder.addEventListener('click', () => {
+        document.getElementById('folder-upload-input').click();
+      });
+    }
 
     document.getElementById('folder-upload-input').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
@@ -874,7 +1031,8 @@
       render();
     });
 
-    document.getElementById('btn-download-json').addEventListener('click', downloadJsonMapping);
+    const btnDownloadJson = document.getElementById('btn-download-json');
+    if (btnDownloadJson) btnDownloadJson.addEventListener('click', downloadJsonMapping);
 
     // Lightbox Close Handlers
     document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
@@ -887,25 +1045,130 @@
 
     // Reset Modal Handlers
     const resetModal = document.getElementById('reset-modal');
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      resetModal.classList.remove('hidden');
-      resetModal.classList.add('flex');
-    });
+    const btnReset = document.getElementById('btn-reset');
+    if (btnReset) {
+      btnReset.addEventListener('click', () => {
+        const current = getCurrentProfile();
+        document.getElementById('reset-profile-name').textContent = current.name;
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+    }
     document.getElementById('btn-cancel-reset').addEventListener('click', () => {
       resetModal.classList.add('hidden');
       resetModal.classList.remove('flex');
     });
     document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      const current = getCurrentProfile();
       userState = {};
-      localStorage.removeItem(STORAGE_KEY);
+      profilesStore.data[current.id] = {};
+      saveProfilesStore();
       resetModal.classList.add('hidden');
       resetModal.classList.remove('flex');
       updateStats();
       render();
-      showToast('ล้างข้อมูลทั้งหมดเรียบร้อย');
+      showToast('ล้างข้อมูลโปรไฟล์ "' + current.name + '" เรียบร้อย');
     });
 
+    // Profile Share Link Encoder/Decoder (Share bookmark via URL hash)
+    function encodeSharePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeSharePayload(str) {
+      let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) base64 += '=';
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกลิงก์แชร์โปรไฟล์แล้ว! ส่งต่อได้ทันที');
+      } catch (e) {
+        showToast('ไม่สามารถคัดลอกลิงก์อัตโนมัติได้');
+      }
+      ta.remove();
+    }
+
+    function shareCurrentProfile() {
+      const current = getCurrentProfile();
+      const compact = {};
+      Object.keys(userState).forEach((id) => {
+        const st = userState[id];
+        if (!st) return;
+        const entry = {};
+        if (st.want) entry.w = 1;
+        if (st.eaten) entry.e = 1;
+        if (st.repeat) entry.r = 1;
+        if (st.note && st.note.trim()) entry.n = st.note.trim();
+        if (Object.keys(entry).length > 0) compact[id] = entry;
+      });
+      const encoded = encodeSharePayload({ name: current.name, d: compact });
+      const shareUrl = window.location.origin + window.location.pathname + '#share=' + encoded;
+      copyTextFallback(shareUrl);
+    }
+
+    function importSharedProfileFromHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#share=')) return;
+      try {
+        const payload = decodeSharePayload(hash.slice(7));
+        if (!payload || !payload.name || !payload.d) return;
+        const importedData = {};
+        Object.keys(payload.d).forEach((id) => {
+          const e = payload.d[id];
+          importedData[id] = {
+            want: !!e.w,
+            eaten: !!e.e,
+            repeat: !!e.r,
+            note: e.n || '',
+            image: ''
+          };
+        });
+        const newId = 'p_' + Date.now();
+        const displayName = payload.name + ' (แชร์)';
+        profilesStore.profiles.push({ id: newId, name: displayName });
+        profilesStore.data[newId] = importedData;
+        profilesStore.activeId = newId;
+        userState = profilesStore.data[newId];
+        saveProfilesStore();
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        showToast('นำเข้า Bookmark "' + displayName + '" เรียบร้อย');
+      } catch (e) {
+        showToast('ลิงก์แชร์ไม่ถูกต้องหรือข้อมูลเสียหาย');
+      }
+    }
+
+    // Profile Modal Handlers
+    document.getElementById('btn-share-profile').addEventListener('click', shareCurrentProfile);
+    document.getElementById('btn-add-profile').addEventListener('click', openAddProfileModal);
+    document.getElementById('btn-cancel-add-profile').addEventListener('click', closeAddProfileModal);
+    document.getElementById('btn-confirm-add-profile').addEventListener('click', confirmAddProfile);
+    document.getElementById('new-profile-name').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmAddProfile();
+    });
+    document.getElementById('add-profile-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'add-profile-modal') closeAddProfileModal();
+    });
+    document.getElementById('btn-delete-profile').addEventListener('click', deleteCurrentProfile);
+
     // Initialize App
+    importSharedProfileFromHash();
+    renderProfiles();
     populateCategoryFilter();
     updateStats();
     render();
