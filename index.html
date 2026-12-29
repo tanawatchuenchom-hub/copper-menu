@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>COPPER BEYOND BUFFET – Menu Checklist</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,30 +13,29 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'Noto Sans Thai', 'sans-serif'],
+            sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'],
           },
           colors: {
             copper: {
-              50: '#fbf5f0',
-              100: '#f5e8db',
-              200: '#e9cdb4',
-              300: '#dab08b',
-              400: '#c88d5d',
-              500: '#b87333',
-              600: '#9e5d27',
-              700: '#7f471f',
-              800: '#64381c',
-              900: '#4a2915',
+              50: '#fbf6f1',
+              100: '#f5e9dc',
+              200: '#e9d0b8',
+              300: '#dab08a',
+              400: '#ca8b5a',
+              500: '#b8703b',
+              600: '#9e582e',
+              700: '#814426',
+              800: '#6a3822',
+              900: '#58301e',
             },
             cream: {
-              50: '#fdfbf7',
-              100: '#f7f2e8',
-              200: '#eee4d2',
+              50: '#fdfbf8',
+              100: '#f8f3ec',
+              200: '#efe6d8',
             },
             charcoal: {
-              800: '#2a2623',
-              900: '#1c1917',
-              950: '#12100e',
+              800: '#2d2622',
+              900: '#1c1714',
             }
           }
         }
@@ -45,11 +44,10 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-      background-color: #fdfbf7;
-      color: #1c1917;
+      background-color: #f8f3ec;
+      color: #1c1714;
+      -webkit-tap-highlight-color: transparent;
     }
-    /* Mobile-friendly horizontal scroll for profile tabs */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -60,572 +58,523 @@
     @media print {
       @page {
         size: A4 landscape;
-        margin: 10mm;
+        margin: 8mm;
       }
       body {
-        background-color: #ffffff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        background: #ffffff !important;
       }
       .no-print {
         display: none !important;
       }
-      #grid-container {
-        display: none !important;
-      }
-      #table-wrapper {
-        display: block !important;
-        border: none !important;
-        box-shadow: none !important;
-      }
-      table {
-        font-size: 9pt !important;
-      }
-      tr {
+      .print-break-inside-avoid {
         break-inside: avoid;
-        page-break-inside: avoid;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
+<body class="min-h-screen font-sans antialiased">
   <!-- Header -->
-  <header class="bg-charcoal-900 text-cream-50 border-b-4 border-copper-500 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-copper-300 mb-1">
-          <span>★</span>
-          <span>THE SENSE PINKLAO • DEC 2026</span>
+  <header class="bg-charcoal-900 text-white border-b-4 border-copper-500 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 text-copper-300 text-xs font-semibold tracking-wider uppercase">
+            <span>★ THE SENSE PINKLAO</span>
+            <span>•</span>
+            <span>DEC 2026</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white mt-0.5">
+            COPPER <span class="text-copper-400">BEYOND BUFFET</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-cream-200/80 mt-0.5">
+            Menu Checklist ครบทุกเมนู (รวมไอศกรีม 7 รส) — ค้นหา จดบันทึก และแชร์ Bookmark บนมือถือได้ทันที
+          </p>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-          COPPER <span class="text-copper-400">BEYOND</span> BUFFET
-        </h1>
-        <p class="text-sm text-cream-200/80 mt-0.5">
-          Menu Checklist ครบทั้ง 86 รายการ (รวมไอศกรีม 7 รส) — ค้นหา จดบันทึก และพิมพ์ A4 แนวนอนได้ทันที
-        </p>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- Profile / Bookmark Switcher (Hidden on Print) -->
-    <section class="bg-white rounded-2xl p-3 sm:p-4 border border-copper-200 shadow-sm space-y-2.5 no-print">
-      <div class="flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-copper-700 bg-copper-50 border border-copper-200 px-2.5 py-1 rounded-xl">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4">
+    <!-- Profile / Bookmark Bar -->
+    <section class="bg-white rounded-2xl p-3 sm:p-4 border border-copper-200 shadow-sm no-print">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-copper-700">
+          <svg class="w-4 h-4 text-copper-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
           </svg>
-          โปรไฟล์ / Bookmark
-        </span>
-        <div class="flex items-center gap-1.5 shrink-0">
+          <span>โปรไฟล์ / Bookmark</span>
+        </div>
+        <div class="flex items-center gap-1.5">
           <button
             id="btn-share-profile"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition active:scale-95"
-            title="คัดลอกลิงก์แชร์โปรไฟล์นี้ให้คนอื่น"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold shadow-sm transition"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
             </svg>
-            แชร์ลิงก์
+            <span>แชร์ลิงก์</span>
           </button>
           <button
             id="btn-add-profile"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-copper-500 hover:bg-copper-600 text-white text-xs font-semibold shadow-sm transition active:scale-95"
+            type="button"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-copper-600 hover:bg-copper-700 active:scale-95 text-white text-xs font-semibold shadow-sm transition"
           >
-            + เพิ่มคนใหม่
-          </button>
-          <button
-            id="btn-delete-profile"
-            class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-red-200 text-red-700 hover:bg-red-50 text-xs font-medium transition active:scale-95"
-            title="ลบโปรไฟล์ปัจจุบัน"
-          >
-            ลบ
+            <span>+ เพิ่มคนใหม่</span>
           </button>
         </div>
       </div>
-      <div id="profile-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1"></div>
-    </section>
 
-    <!-- Stats Cards (Hidden on Print) -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 no-print">
-      <div class="bg-white rounded-2xl p-4 border border-copper-100 shadow-sm">
-        <p class="text-xs font-medium text-charcoal-800/60">เมนูทั้งหมด</p>
-        <p id="stat-total" class="text-2xl font-bold text-charcoal-900 mt-1">86</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
-        <p class="text-xs font-medium text-amber-700">อยากกิน</p>
-        <p id="stat-want" class="text-2xl font-bold text-amber-600 mt-1">0</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
-        <p class="text-xs font-medium text-emerald-700">กินแล้ว</p>
-        <p id="stat-eaten" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-copper-300 shadow-sm">
-        <p class="text-xs font-medium text-copper-700">ต้องซ้ำ</p>
-        <p id="stat-repeat" class="text-2xl font-bold text-copper-600 mt-1">0</p>
+      <div id="profile-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Rendered by JS -->
       </div>
     </section>
 
-    <!-- Controls Toolbar (Hidden on Print) -->
-    <section class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-copper-200/90 shadow-md no-print">
-      <div class="flex flex-col lg:flex-row gap-3">
+    <!-- Summary Stats -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+      <div class="bg-white rounded-2xl p-3 sm:p-3.5 border border-copper-200/80 shadow-sm">
+        <div class="text-xs text-copper-700 font-medium">เมนูทั้งหมด</div>
+        <div id="stat-total" class="text-2xl font-bold text-charcoal-900 mt-0.5">0</div>
+      </div>
+      <div class="bg-white rounded-2xl p-3 sm:p-3.5 border border-amber-200 shadow-sm">
+        <div class="text-xs text-amber-700 font-medium">อยากกิน</div>
+        <div id="stat-want" class="text-2xl font-bold text-amber-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-white rounded-2xl p-3 sm:p-3.5 border border-emerald-200 shadow-sm">
+        <div class="text-xs text-emerald-700 font-medium">กินแล้ว</div>
+        <div id="stat-eaten" class="text-2xl font-bold text-emerald-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-white rounded-2xl p-3 sm:p-3.5 border border-copper-300 shadow-sm">
+        <div class="text-xs text-copper-700 font-medium">ต้องซ้ำ</div>
+        <div id="stat-repeat" class="text-2xl font-bold text-copper-600 mt-0.5">0</div>
+      </div>
+    </section>
+
+    <!-- Sticky Controls Toolbar (Optimized for iPhone) -->
+    <section class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-2.5 sm:p-3 border border-copper-200/90 shadow-md no-print">
+      <div class="flex flex-col lg:flex-row gap-2 sm:gap-2.5">
         <!-- Search -->
         <div class="relative flex-1">
-          <svg class="w-4 h-4 text-copper-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-copper-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
           </svg>
           <input
             id="search-input"
-            type="text"
-            placeholder="ค้นหาชื่อเมนู, รหัส (เช่น 801, 101), หรือคำอธิบาย..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
+            type="search"
+            enterkeyhint="search"
+            placeholder="ค้นหาชื่อเมนู, รหัส (801, 101)..."
+            class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-base sm:text-sm leading-tight focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
           />
         </div>
 
-        <!-- Category Filter -->
-        <select
-          id="category-filter"
-          class="px-3.5 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
-        >
-          <option value="all">หมวดหมู่: ทั้งหมด</option>
-        </select>
-
-        <!-- Status Filter -->
-        <select
-          id="status-filter"
-          class="px-3.5 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
-        >
-          <option value="all">สถานะ: ทั้งหมด</option>
-          <option value="mustTry">★ แนะนำห้ามพลาด</option>
-          <option value="want">อยากกิน</option>
-          <option value="eaten">กินแล้ว</option>
-          <option value="repeat">ต้องซ้ำ</option>
-          <option value="notEaten">ยังไม่ได้กิน</option>
-        </select>
-
-        <!-- View Toggle -->
-        <div class="inline-flex rounded-xl border border-copper-200 bg-cream-100 p-1 shrink-0">
-          <button
-            id="btn-view-grid"
-            class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-charcoal-900 text-white shadow-sm"
+        <!-- Filters & View Toggle Row -->
+        <div class="flex items-center gap-2">
+          <select
+            id="category-filter"
+            class="flex-1 min-w-0 px-2.5 sm:px-3.5 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400 truncate"
           >
-            การ์ด
-          </button>
-          <button
-            id="btn-view-table"
-            class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-charcoal-800 hover:bg-white/70"
-          >
-            ตาราง
-          </button>
-        </div>
-      </div>
+            <option value="all">หมวด: ทั้งหมด</option>
+          </select>
 
-      <!-- Result Count & Image Base Path Setting -->
-      <div class="mt-3 pt-3 border-t border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-charcoal-800/70">
-        <div class="flex flex-wrap items-center gap-3">
-          <span>แสดงผล <strong id="visible-count" class="text-copper-700">0</strong> รายการ</span>
-          <span class="hidden sm:inline text-copper-300">|</span>
-          <label for="image-base-path" class="inline-flex items-center gap-1.5">
-            <span class="font-semibold text-charcoal-800">โฟลเดอร์รูปภาพ:</span>
-            <input
-              id="image-base-path"
-              type="text"
-              value="images/"
-              class="w-36 px-2 py-1 rounded-lg border border-copper-200 bg-cream-50 text-charcoal-900 font-mono text-[11px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-copper-400"
-              placeholder="images/"
-            />
-          </label>
-          <span id="folder-loaded-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-medium"></span>
+          <select
+            id="status-filter"
+            class="flex-1 min-w-0 px-2.5 sm:px-3.5 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-base sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400 truncate"
+          >
+            <option value="all">สถานะ: ทั้งหมด</option>
+            <option value="mustTry">★ ห้ามพลาด</option>
+            <option value="want">อยากกิน</option>
+            <option value="eaten">กินแล้ว</option>
+            <option value="repeat">ต้องซ้ำ</option>
+            <option value="notEaten">ยังไม่ได้กิน</option>
+          </select>
+
+          <div class="inline-flex rounded-xl border border-copper-200 bg-cream-100 p-0.5 shrink-0">
+            <button
+              id="btn-view-grid"
+              type="button"
+              class="px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-charcoal-900 text-white shadow-sm whitespace-nowrap"
+            >
+              การ์ด
+            </button>
+            <button
+              id="btn-view-table"
+              type="button"
+              class="px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-charcoal-800 hover:bg-white/70 whitespace-nowrap"
+            >
+              ตาราง
+            </button>
+          </div>
         </div>
-        <span class="text-copper-600/80">บันทึกอัตโนมัติในเบราว์เซอร์ (localStorage)</span>
       </div>
     </section>
 
-    <!-- Hidden File Input for Image Upload -->
-    <input type="file" id="image-upload-input" accept="image/*" class="hidden" />
-    <!-- Hidden Directory Input for Local Image Folder -->
-    <input type="file" id="folder-upload-input" webkitdirectory multiple accept="image/*" class="hidden" />
+    <!-- Hidden file input for single photo replace -->
+    <input id="single-image-input" type="file" accept="image/*" class="hidden" />
 
     <!-- Empty State -->
-    <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-copper-300 p-12 text-center">
-      <p class="text-lg font-semibold text-charcoal-800">ไม่พบเมนูที่ตรงกับเงื่อนไข</p>
-      <p class="text-sm text-charcoal-800/60 mt-1">ลองเปลี่ยนคำค้นหาหรือตัวกรองหมวดหมู่/สถานะ</p>
+    <div id="empty-state" class="hidden bg-white rounded-2xl p-10 text-center border border-copper-200">
+      <div class="text-3xl mb-2">🍽️</div>
+      <p class="text-charcoal-800 font-semibold">ไม่พบเมนูที่ตรงกับเงื่อนไข</p>
+      <p class="text-sm text-copper-600 mt-1">ลองเปลี่ยนคำค้นหา หรือล้างตัวกรองสถานะ/หมวดหมู่</p>
     </div>
 
     <!-- Grid View -->
-    <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    <section id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+      <!-- Rendered by JS -->
+    </section>
 
     <!-- Table View -->
-    <div id="table-wrapper" class="hidden bg-white rounded-2xl border border-copper-200 shadow-sm overflow-x-auto">
-      <table class="w-full text-left border-collapse text-sm">
-        <thead>
-          <tr class="bg-charcoal-900 text-cream-50 text-xs uppercase tracking-wider">
-            <th class="py-3 px-2.5 text-center w-10">★</th>
-            <th class="py-3 px-3 w-28">ภาพเมนู</th>
-            <th class="py-3 px-2.5 text-center w-14">เลข</th>
-            <th class="py-3 px-3">ชื่อเมนู / คำอธิบาย</th>
-            <th class="py-3 px-3 w-32">หมวดหมู่</th>
-            <th class="py-3 px-2 text-center w-16">อยากกิน</th>
-            <th class="py-3 px-2 text-center w-16">กินแล้ว</th>
-            <th class="py-3 px-2 text-center w-16">ต้องซ้ำ</th>
-            <th class="py-3 px-3 w-48">บันทึกส่วนตัว</th>
-          </tr>
-        </thead>
-        <tbody id="table-body" class="divide-y divide-cream-200"></tbody>
-      </table>
-    </div>
-
+    <section id="table-container" class="hidden bg-white rounded-2xl border border-copper-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+          <thead class="bg-charcoal-900 text-white text-xs uppercase">
+            <tr>
+              <th class="px-3 py-3 text-center w-12">★</th>
+              <th class="px-3 py-3 w-24">ภาพ</th>
+              <th class="px-3 py-3 w-16 text-center">เลข</th>
+              <th class="px-3 py-3 min-w-[200px]">ชื่อเมนู / คำอธิบาย</th>
+              <th class="px-3 py-3 w-28">หมวด</th>
+              <th class="px-3 py-3 text-center w-16">อยากกิน</th>
+              <th class="px-3 py-3 text-center w-16">กินแล้ว</th>
+              <th class="px-3 py-3 text-center w-16">ต้องซ้ำ</th>
+              <th class="px-3 py-3 min-w-[160px]">บันทึก</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-copper-100">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
-  <!-- Reset Confirmation Modal -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-copper-200">
-      <h3 class="text-lg font-bold text-charcoal-900">ยืนยันการล้างข้อมูล?</h3>
-      <p class="text-sm text-charcoal-800/70 mt-2">
-        การกระทำนี้จะลบเครื่องหมายเช็กลิสต์ บันทึกส่วนตัว และรูปภาพที่แนบเองทั้งหมดของโปรไฟล์ <strong id="reset-profile-name" class="text-copper-700"></strong>
-      </p>
-      <div class="mt-5 flex justify-end gap-2.5">
-        <button id="btn-cancel-reset" class="px-4 py-2 rounded-xl border border-copper-200 text-sm font-medium text-charcoal-800 hover:bg-cream-100 transition">
-          ยกเลิก
-        </button>
-        <button id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-sm font-medium text-white transition">
-          ล้างข้อมูลโปรไฟล์นี้
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Add Profile Modal -->
-  <div id="add-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-copper-200">
-      <h3 class="text-lg font-bold text-charcoal-900">สร้าง Bookmark / โปรไฟล์ใหม่</h3>
-      <p class="text-xs text-charcoal-800/65 mt-1">
-        แยกการติ๊ก (อยากกิน / กินแล้ว / ต้องซ้ำ) และบันทึกส่วนตัวสำหรับแต่ละคนในเครื่องเดียวกัน
-      </p>
-      <input
-        id="new-profile-name"
-        type="text"
-        maxlength="30"
-        placeholder="เช่น แฟน, เพื่อน, แม่, พี่ชาย..."
-        class="mt-4 w-full px-3.5 py-2.5 rounded-xl border border-copper-200 bg-cream-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
-      />
-      <div class="mt-5 flex justify-end gap-2.5">
-        <button id="btn-cancel-add-profile" class="px-4 py-2 rounded-xl border border-copper-200 text-sm font-medium text-charcoal-800 hover:bg-cream-100 transition">
-          ยกเลิก
-        </button>
-        <button id="btn-confirm-add-profile" class="px-4 py-2 rounded-xl bg-copper-500 hover:bg-copper-600 text-sm font-semibold text-white transition">
-          สร้างโปรไฟล์
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lightbox Modal for Image Zoom -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 no-print">
-    <div class="relative max-w-4xl w-full flex flex-col items-center">
-      <button id="btn-close-lightbox" class="self-end mb-2 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-medium inline-flex items-center gap-1 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        ปิดหน้าต่าง
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-2xl w-full bg-charcoal-900 rounded-2xl overflow-hidden shadow-2xl border border-copper-500/40">
+      <button id="lightbox-close" type="button" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center text-lg font-bold transition">
+        ✕
       </button>
-      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-contain bg-charcoal-950" />
-      <div class="mt-3 text-center text-white">
-        <h4 id="lightbox-title" class="text-base sm:text-lg font-bold"></h4>
-        <p id="lightbox-desc" class="text-xs sm:text-sm text-cream-200/80 mt-0.5"></p>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain bg-black" />
+      <div class="p-4 text-white">
+        <div id="lightbox-title" class="font-bold text-base"></div>
+        <div id="lightbox-subtitle" class="text-xs text-cream-200/80 mt-0.5"></div>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-charcoal-900 text-cream-50 border border-copper-500/50 px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium no-print">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-charcoal-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-copper-500/50 opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
     บันทึกเรียบร้อย
   </div>
 
   <script>
-    // Complete Menu Dataset (All 86 items mapped to exact filenames from copper_menu_images.zip)
-    const MENU_DATA = [
+    const MENU_ITEMS = [
       // 10 Creations Unlimited Celebration
-      { id: 'm801', code: '801', name: 'ลิงกวินีก้ามปู ซอสเฟนเนลและมะเขือเทศ', desc: 'เส้นแบนผัดก้ามปูซอสมะเขือเทศหอมๆ', category: 'ทะเล', mustTry: true, docRef: 'docx p.2-3', file: '801.jpg' },
-      { id: 'm802', code: '802', name: 'ปลาเนื้อขาวย่าง ซอสเบอร์บล็องและหอมแขก', desc: 'ปลาย่างซอสครีมเนยหอมแดง', category: 'ทะเล', mustTry: false, docRef: 'docx p.4-5', file: '802.jpg' },
-      { id: 'm803', code: '803', name: 'สเต็กแซลมอน ซอสโพรโวโลนและชัตนีย์มะเขือเทศ', desc: 'แซลมอนย่างซอสชีสกับแยมมะเขือเทศ', category: 'ทะเล', mustTry: false, docRef: 'docx p.4-5', file: '803.jpg' },
-      { id: 'm804', code: '804', name: 'ออโซ่โฮตารุอิกะ ซอสเพสโต้', desc: 'พาสต้าเมล็ดข้าวผัดหมึกจิ๋วซอสใบโหระพาฝรั่ง', category: 'ทะเล', mustTry: false, docRef: 'docx p.6-7', file: '804.jpg' },
-      { id: 'm805', code: '805', name: 'แองเจิลแฮร์อกเป็ดรมควัน น้ำมันมะกอก', desc: 'เส้นเล็กผัดเป็ดรมควันน้ำมันมะกอก', category: 'เป็ด', mustTry: false, docRef: 'docx p.6-7', file: '805.jpg' },
-      { id: 'm806', code: '806', name: 'เห็ดพอร์โทเบลโลอบชีส', desc: 'เห็ดยักษ์อบชีส', category: 'ผัก / ทานเล่น', mustTry: false, docRef: 'docx p.8-9', file: '806.jpg' },
-      { id: 'm807', code: '807', name: 'มะเขือเทศเชอร์รี เอสพูม่าบูร์ราตา', desc: 'มะเขือเทศลูกเล็กกับโฟมชีสนมสด', category: 'ผัก / ทานเล่น', mustTry: false, docRef: 'docx p.8-9', file: '807.jpg' },
-      { id: 'm808', code: '808', name: 'โทสต์กุ้ง สไปซี่มาโย', desc: 'ขนมปังหน้ากุ้งทอดซอสเผ็ดนิดๆ', category: 'ทะเล', mustTry: false, docRef: 'docx p.10-11', file: '808.jpg' },
-      { id: 's_bruleecheese', code: '', name: 'ชีสเค้กบรูเล่', desc: 'ชีสเค้กหน้าไหม้หอมๆ', category: 'ขนม', mustTry: true, docRef: 'docx p.10-11', file: 'burnt-cheesecake.jpg' },
-      { id: 's_tiramisu', code: '', name: 'ทีรามิสุรอแยล', desc: 'เค้กกาแฟครีมชีสสไตล์อิตาเลียน', category: 'ขนม', mustTry: false, docRef: 'docx p.12', file: 'tiramisu-royale.jpg' },
+      { id: '801', code: '801', category: 'ทะเล', name: 'ลิงกวินีก้ามปู ซอสเฟนเนลและมะเขือเทศ', desc: 'เส้นแบนผัดก้ามปูซอสมะเขือเทศหอมๆ', mustTry: false, image: '801.jpg' },
+      { id: '802', code: '802', category: 'ทะเล', name: 'ปลาเนื้อขาวย่าง ซอสเบอร์บล็องและหอมแขก', desc: 'ปลาย่างซอสครีมเนยหอมแดง', mustTry: false, image: '802.jpg' },
+      { id: '803', code: '803', category: 'ทะเล', name: 'สเต็กแซลมอน ซอสโพรโวโลนและชัตนีย์มะเขือเทศ', desc: 'แซลมอนย่างซอสชีสกับแยมมะเขือเทศ', mustTry: false, image: '803.jpg' },
+      { id: '804', code: '804', category: 'ทะเล', name: 'ออโซ่โฮตารุอิกะ ซอสเพสโต้', desc: 'พาสต้าเมล็ดข้าวผัดหมึกจิ๋วซอสใบโหระพาฝรั่ง', mustTry: false, image: '804.jpg' },
+      { id: '805', code: '805', category: 'เป็ด', name: 'แองเจิลแฮร์อกเป็ดรมควัน น้ำมันมะกอก', desc: 'เส้นเล็กผัดเป็ดรมควันน้ำมันมะกอก', mustTry: false, image: '805.jpg' },
+      { id: '806', code: '806', category: 'ผัก / ทานเล่น', name: 'เห็ดพอร์โทเบลโลอบชีส', desc: 'เห็ดยักษ์อบชีส', mustTry: false, image: '806.jpg' },
+      { id: '807', code: '807', category: 'ผัก / ทานเล่น', name: 'มะเขือเทศเชอร์รี เอสพูม่าบูร์ราตา', desc: 'มะเขือเทศลูกเล็กกับโฟมชีสนมสด', mustTry: false, image: '807.jpg' },
+      { id: '808', code: '808', category: 'ทะเล', name: 'โทสต์กุ้ง สไปซี่มาโย', desc: 'ขนมปังหน้ากุ้งทอดซอสเผ็ดนิดๆ', mustTry: false, image: '808.jpg' },
+      { id: 'burnt-cheesecake', code: '', category: 'ขนม', name: 'ชีสเค้กบรูเล่', desc: 'ชีสเค้กหน้าไหม้หอมๆ', mustTry: true, image: 'burnt-cheesecake.jpg' },
+      { id: 'tiramisu-royale', code: '', category: 'ขนม', name: 'ทีรามิสุรอแยล', desc: 'เค้กกาแฟครีมชีสสไตล์อิตาเลียน', mustTry: false, image: 'tiramisu-royale.jpg' },
 
-      // Grill & Smoke (101-105)
-      { id: 'm101', code: '101', name: 'สเต๊กเนื้อออสเตรเลียนสันนอก', desc: 'สเต๊กเนื้อสันนอก (แนะนำมีเดียม)', category: 'เนื้อ', mustTry: true, docRef: 'docx p.14-15', file: '101.jpg' },
-      { id: 'm102', code: '102', name: 'สเต๊กหมูสันนอกซูวี ซอสมัสตาร์ดทาร์รากอน', desc: 'สเต๊กหมูนุ่มซอสมัสตาร์ด', category: 'หมู', mustTry: false, docRef: 'docx p.16-17', file: '102.jpg' },
-      { id: 'm103', code: '103', name: 'วากิวแฮมเบิร์ก ซอสแกงกะหรี่ญี่ปุ่น และไข่ออนเซ็น', desc: 'เนื้อบดปั้นก้อนราดแกงกะหรี่ไข่เยิ้ม', category: 'เนื้อ', mustTry: false, docRef: 'docx p.16-17', file: '103.jpg' },
-      { id: 'm104', code: '104', name: 'สเต็กทีโบนแกะลูมิน่า ซอสชิมิชูรีโยเกิร์ต', desc: 'สเต๊กแกะซอสสมุนไพรโยเกิร์ต', category: 'แกะ', mustTry: false, docRef: 'docx p.16-17', file: '104.jpg' },
-      { id: 'm105', code: '105', name: 'สตูว์แก้มวัวและครีมมันฝรั่ง', desc: 'แก้มวัวตุ๋นนุ่มๆ คู่มันบด', category: 'เนื้อ', mustTry: false, docRef: 'docx p.16-17', file: '105.jpg' },
+      // Grill & Smoke
+      { id: '101', code: '101', category: 'เนื้อ', name: 'สเต็กเนื้อออสเตรเลียนสันนอก', desc: 'สเต็กเนื้อสันนอก (แนะนำมีเดียม)', mustTry: true, image: '101.jpg' },
+      { id: '102', code: '102', category: 'หมู', name: 'สเต็กหมูสันนอกซูวี ซอสมัสตาร์ดทาร์รากอน', desc: 'สเต็กหมูนุ่มซอสมัสตาร์ด', mustTry: false, image: '102.jpg' },
+      { id: '103', code: '103', category: 'เนื้อ', name: 'วากิวแฮมเบิร์ก ซอสแกงกะหรี่ญี่ปุ่น และไข่ออนเซ็น', desc: 'เนื้อบดปั้นก้อนราดแกงกะหรี่ไข่เยิ้ม', mustTry: false, image: '103.jpg' },
+      { id: '104', code: '104', category: 'แกะ', name: 'สเต็กทีโบนแกะลูมิน่า ซอสชิมิชูรีโยเกิร์ต', desc: 'สเต็กแกะซอสสมุนไพรโยเกิร์ต', mustTry: false, image: '104.jpg' },
+      { id: '105', code: '105', category: 'เนื้อ', name: 'สตูว์แก้มวัวและครีมมันฝรั่ง', desc: 'แก้มวัวตุ๋นนุ่มๆ คู่มันบด', mustTry: false, image: '105.jpg' },
 
-      // Starters (201-206)
-      { id: 'm201', code: '201', name: 'สเต๊กปลากระพง ซอสต้มยำ', desc: 'ปลากระพงย่างซอสต้มยำ', category: 'ทะเล', mustTry: false, docRef: 'docx p.18-19', file: '201.jpg' },
-      { id: 'm202', code: '202', name: 'สเต๊กปลากระพง ซอสเบอร์บล็อง', desc: 'ปลากระพงย่างซอสครีมเนย', category: 'ทะเล', mustTry: false, docRef: 'docx p.20-21', file: '202.jpg' },
-      { id: 'm203', code: '203', name: 'อกเป็ดรมควันซอสส้ม', desc: 'เป็ดรมควันราดซอสส้ม', category: 'เป็ด', mustTry: false, docRef: 'docx p.20-21', file: '203.jpg' },
-      { id: 'm204', code: '204', name: 'ไข่ตุ๋นกุ้งคริลล์', desc: 'ไข่ตุ๋นเนื้อเนียนหน้ากุ้งจิ๋ว', category: 'ทะเล', mustTry: false, docRef: 'docx p.20-21', file: '204.jpg' },
-      { id: 'm205', code: '205', name: 'ทาโก้กุ้งทอด ซอสไข่เค็มและเจลมะนาว', desc: 'แป้งกรอบไส้กุ้งทอดซอสไข่เค็ม', category: 'ทะเล', mustTry: false, docRef: 'docx p.22-23', file: '205.jpg' },
-      { id: 'm206', code: '206', name: 'หมูสามชั้นฮอยซินซูวี ซอสชิมิชูรีและมันบด', desc: 'สามชั้นตุ๋นซอสหวานเค็มคู่มันบด', category: 'หมู', mustTry: false, docRef: 'docx p.22-23', file: '206.jpg' },
+      // Starters
+      { id: '201', code: '201', category: 'ทะเล', name: 'สเต็กปลากระพง ซอสต้มยำ', desc: 'ปลากระพงย่างซอสต้มยำ', mustTry: false, image: '201.jpg' },
+      { id: '202', code: '202', category: 'ทะเล', name: 'สเต็กปลากระพง ซอสเบอร์บล็อง', desc: 'ปลากระพงย่างซอสครีมเนย', mustTry: false, image: '202.jpg' },
+      { id: '203', code: '203', category: 'เป็ด', name: 'อกเป็ดรมควันซอสส้ม', desc: 'เป็ดรมควันราดซอสส้ม', mustTry: false, image: '203.jpg' },
+      { id: '204', code: '204', category: 'ทะเล', name: 'ไข่ตุ๋นกุ้งคริลล์', desc: 'ไข่ตุ๋นเนื้อเนียนหน้ากุ้งจิ๋ว', mustTry: false, image: '204.jpg' },
+      { id: '205', code: '205', category: 'ทะเล', name: 'ทาโก้กุ้งทอด ซอสไข่เค็มและเจลมะนาว', desc: 'แป้งกรอบไส้กุ้งทอดซอสไข่เค็ม', mustTry: false, image: '205.jpg' },
+      { id: '206', code: '206', category: 'หมู', name: 'หมูสามชั้นฮอยซินซูวี ซอสชิมิชูรีและมันบด', desc: 'สามชั้นตุ๋นซอสหวานเค็มคู่มันบด', mustTry: false, image: '206.jpg' },
 
-      // Thai & Fried (301-308)
-      { id: 'm301', code: '301', name: 'ผัดไทยปูนิ่ม', desc: 'ผัดไทยปูทอดกรอบทั้งตัว', category: 'ทะเล', mustTry: true, docRef: 'docx p.24-25', file: '301.jpg' },
-      { id: 'm302', code: '302', name: 'ผัดไทยกุ้งสด', desc: 'ผัดไทยกุ้งเด้ง', category: 'ทะเล', mustTry: true, docRef: 'docx p.24-25', file: '302.jpg' },
-      { id: 'm303', code: '303', name: 'ข้าวหอยเชลล์ผัดพริกเหลือง', desc: 'ข้าวผัดพริกเหลืองใส่หอยเชลล์', category: 'ทะเล', mustTry: false, docRef: 'docx p.26-27', file: '303.jpg' },
-      { id: 'm304', code: '304', name: 'ข้าวกะเพราเนื้อวากิว และไข่ออนเซ็น', desc: 'กะเพราเนื้อวากิวไข่เยิ้มตัดเลี่ยน', category: 'เนื้อ', mustTry: false, docRef: 'docx p.26-27', file: '304.jpg' },
-      { id: 'm305', code: '305', name: 'ข้าวกะเพราหมู และไข่ออนเซ็น', desc: 'กะเพราหมูไข่เยิ้ม', category: 'หมู', mustTry: false, docRef: 'docx p.26-27', file: '305.jpg' },
-      { id: 'm306', code: '306', name: 'ข้าวผัดมันเนื้อ', desc: 'ข้าวผัดหอมมันเนื้อ', category: 'เนื้อ', mustTry: false, docRef: 'docx p.26-27', file: '306.jpg' },
-      { id: 'm307', code: '307', name: 'กุ้งถัง', desc: 'กุ้งคลุกซอสเครื่องเทศสไตล์ถัง', category: 'ทะเล', mustTry: false, docRef: 'docx p.28-29', file: '307.jpg' },
-      { id: 'm308', code: '308', name: 'หอยนางรมฮิโรชิม่าทอด ซอสโยเกิร์ตกระเทียมเลมอน', desc: 'หอยนางรมชุบแป้งทอดจิ้มซอสเปรี้ยว', category: 'ทะเล', mustTry: false, docRef: 'docx p.28-29', file: '308.jpg' },
+      // Thai & Fried
+      { id: '301', code: '301', category: 'ทะเล', name: 'ผัดไทยปูนิ่ม', desc: 'ผัดไทยปูทอดกรอบทั้งตัว', mustTry: true, image: '301.jpg' },
+      { id: '302', code: '302', category: 'ทะเล', name: 'ผัดไทยกุ้งสด', desc: 'ผัดไทยกุ้งเด้ง', mustTry: true, image: '302.jpg' },
+      { id: '303', code: '303', category: 'ทะเล', name: 'ข้าวหอยเชลล์ผัดพริกเหลือง', desc: 'ข้าวผัดพริกเหลืองใส่หอยเชลล์', mustTry: false, image: '303.jpg' },
+      { id: '304', code: '304', category: 'เนื้อ', name: 'ข้าวกะเพราเนื้อวากิว และไข่ออนเซ็น', desc: 'กะเพราเนื้อวากิวไข่เยิ้มตัดเลี่ยน', mustTry: false, image: '304.jpg' },
+      { id: '305', code: '305', category: 'หมู', name: 'ข้าวกะเพราหมู และไข่ออนเซ็น', desc: 'กะเพราหมูไข่เยิ้ม', mustTry: false, image: '305.jpg' },
+      { id: '306', code: '306', category: 'เนื้อ', name: 'ข้าวผัดมันเนื้อ', desc: 'ข้าวผัดหอมมันเนื้อ', mustTry: false, image: '306.jpg' },
+      { id: '307', code: '307', category: 'ทะเล', name: 'กุ้งถัง', desc: 'กุ้งคลุกซอสเครื่องเทศสไตล์ถัง', mustTry: false, image: '307.jpg' },
+      { id: '308', code: '308', category: 'ทะเล', name: 'หอยนางรมฮิโรชิม่าทอด ซอสโยเกิร์ตกระเทียมเลมอน', desc: 'หอยนางรมชุบแป้งทอดจิ้มซอสเปรี้ยว', mustTry: false, image: '308.jpg' },
 
-      // Pasta (401-407)
-      { id: 'm401', code: '401', name: 'สปาเก็ตตี้พริกกระเทียมเนื้อวากิว', desc: 'เส้นสปาเก็ตตี้ผัดพริกกระเทียมเนื้อวากิว', category: 'เนื้อ / พาสต้า', mustTry: false, docRef: 'docx p.30-31', file: '401.jpg' },
-      { id: 'm402', code: '402', name: 'สปาเก็ตตี้ซีฟู้ด ซอสหมึกดำ', desc: 'เส้นดำผัดทะเลซอสหมึกดำ', category: 'ทะเล / พาสต้า', mustTry: false, docRef: 'docx p.30-31', file: '402.jpg' },
-      { id: 'm403', code: '403', name: 'เพนเน่กุ้งพิงค์ซอส', desc: 'มักกะโรนีหลอดกุ้งซอสครีมมะเขือเทศ', category: 'ทะเล / พาสต้า', mustTry: false, docRef: 'docx p.32-33', file: '403.jpg' },
-      { id: 'm404', code: '404', name: 'สปาเก็ตตี้คาโบนาร่า', desc: 'เส้นครีมชีสเบคอน', category: 'หมู / พาสต้า', mustTry: false, docRef: 'docx p.32-33', file: '404.jpg' },
-      { id: 'm405', code: '405', name: 'ชีสวีลพาสต้า', desc: 'พาสต้าคลุกชีสก้อนใหญ่', category: 'พาสต้า', mustTry: false, docRef: 'docx p.32-33', file: '405.jpg' },
-      { id: 'm406', code: '406', name: 'เจเมลลีพาสต้า ซอสแกะนิวซีแลนด์', desc: 'พาสต้าเกลียวราดซอสเนื้อแกะตุ๋น', category: 'แกะ / พาสต้า', mustTry: false, docRef: 'docx p.34-35', file: '406.jpg' },
-      { id: 'm407', code: '407', name: 'ออโซ่หอยเชลล์ซอสครีมทรัฟเฟิล', desc: 'พาสต้าเมล็ดข้าวหอยเชลล์ซอสเห็ดทรัฟเฟิล', category: 'ทะเล / พาสต้า', mustTry: false, docRef: 'docx p.34-35', file: '407.jpg' },
+      // Pasta
+      { id: '401', code: '401', category: 'เนื้อ / พาสต้า', name: 'สปาเก็ตตี้พริกกระเทียมเนื้อวากิว', desc: 'เส้นสปาเก็ตตี้ผัดพริกกระเทียมเนื้อวากิว', mustTry: false, image: '401.jpg' },
+      { id: '402', code: '402', category: 'ทะเล / พาสต้า', name: 'สปาเก็ตตี้ซีฟู้ด ซอสหมึกดำ', desc: 'เส้นดำผัดทะเลซอสหมึกดำ', mustTry: false, image: '402.jpg' },
+      { id: '403', code: '403', category: 'ทะเล / พาสต้า', name: 'เพนเน่กุ้งพิงค์ซอส', desc: 'มักกะโรนีหลอดกุ้งซอสครีมมะเขือเทศ', mustTry: false, image: '403.jpg' },
+      { id: '404', code: '404', category: 'หมู / พาสต้า', name: 'สปาเก็ตตี้คาโบนาร่า', desc: 'เส้นครีมชีสเบคอน', mustTry: false, image: '404.jpg' },
+      { id: '405', code: '405', category: 'พาสต้า', name: 'ชีสวีลพาสต้า', desc: 'พาสต้าคลุกชีสก้อนใหญ่', mustTry: false, image: '405.jpg' },
+      { id: '406', code: '406', category: 'แกะ / พาสต้า', name: 'เจเมลลีพาสต้า ซอสแกะนิวซีแลนด์', desc: 'พาสต้าเกลียวราดซอสเนื้อแกะตุ๋น', mustTry: false, image: '406.jpg' },
+      { id: '407', code: '407', category: 'ทะเล / พาสต้า', name: 'ออโซ่หอยเชลล์ซอสครีมทรัฟเฟิล', desc: 'พาสต้าเมล็ดข้าวหอยเชลล์ซอสเห็ดทรัฟเฟิล', mustTry: false, image: '407.jpg' },
 
-      // Somtum & Yum (501-508)
-      { id: 'm501', code: '501', name: 'ยำแซลมอนนอร์เวย์', desc: 'ยำปลาดิบแซลมอนรสแซ่บ', category: 'ทะเล / ยำ', mustTry: false, docRef: 'docx p.36-37', file: '501.jpg' },
-      { id: 'm502', code: '502', name: 'ยำคอหมูย่าง S-Pure', desc: 'ยำคอหมูย่าง', category: 'หมู / ยำ', mustTry: false, docRef: 'docx p.36-37', file: '502.jpg' },
-      { id: 'm503', code: '503', name: 'ยำเนื้อออสเตรเลียนวากิวย่าง', desc: 'ยำเนื้อวากิวย่าง', category: 'เนื้อ / ยำ', mustTry: false, docRef: 'docx p.36-37', file: '503.jpg' },
-      { id: 'm504', code: '504', name: 'ตำข้าวโพดไข่เค็ม', desc: 'ตำข้าวโพดไข่เค็ม', category: 'ผัก / ส้มตำ', mustTry: false, docRef: 'docx p.38-39', file: '504.jpg' },
-      { id: 'm505', code: '505', name: 'ส้มตำไทย', desc: 'ตำไทยรสเปรี้ยวหวาน', category: 'ผัก / ส้มตำ', mustTry: false, docRef: 'docx p.38-39', file: '505.jpg' },
-      { id: 'm506', code: '506', name: 'ส้มตำไทย ไข่เค็ม', desc: 'ตำไทยใส่ไข่เค็ม', category: 'ผัก / ส้มตำ', mustTry: false, docRef: 'docx p.38-39', file: '506.jpg' },
-      { id: 'm507', code: '507', name: 'ส้มตำปู ปลาร้า', desc: 'ตำปูปลาร้ากลิ่นแรง', category: 'ทะเล / ส้มตำ', mustTry: false, docRef: 'docx p.38-39', file: '507.jpg' },
-      { id: 'm508', code: '508', name: 'ตำเส้นจันท์', desc: 'ตำเส้นแบนเหนียวนุ่ม', category: 'ส้มตำ', mustTry: false, docRef: 'docx p.38-39', file: '508.jpg' },
+      // Somtum & Yum
+      { id: '501', code: '501', category: 'ทะเล / ยำ', name: 'ยำแซลมอนนอร์เวย์', desc: 'ยำปลาดิบแซลมอนรสแซ่บ', mustTry: false, image: '501.jpg' },
+      { id: '502', code: '502', category: 'หมู / ยำ', name: 'ยำคอหมูย่าง S-Pure', desc: 'ยำคอหมูย่าง', mustTry: false, image: '502.jpg' },
+      { id: '503', code: '503', category: 'เนื้อ / ยำ', name: 'ยำเนื้อออสเตรเลียนวากิวย่าง', desc: 'ยำเนื้อวากิวย่าง', mustTry: false, image: '503.jpg' },
+      { id: '504', code: '504', category: 'ผัก / ส้มตำ', name: 'ตำข้าวโพดไข่เค็ม', desc: 'ตำข้าวโพดไข่เค็ม', mustTry: false, image: '504.jpg' },
+      { id: '505', code: '505', category: 'ผัก / ส้มตำ', name: 'ส้มตำไทย', desc: 'ตำไทยรสเปรี้ยวหวาน', mustTry: false, image: '505.jpg' },
+      { id: '506', code: '506', category: 'ผัก / ส้มตำ', name: 'ส้มตำไทย ไข่เค็ม', desc: 'ตำไทยใส่ไข่เค็ม', mustTry: false, image: '506.jpg' },
+      { id: '507', code: '507', category: 'ทะเล / ส้มตำ', name: 'ส้มตำปู ปลาร้า', desc: 'ตำปูปลาร้ากลิ่นแรง', mustTry: false, image: '507.jpg' },
+      { id: '508', code: '508', category: 'ส้มตำ', name: 'ตำเส้นจันท์', desc: 'ตำเส้นแบนเหนียวนุ่ม', mustTry: false, image: '508.jpg' },
 
-      // Sushi & Roll (601-613)
-      { id: 'm601', code: '601', name: 'ซูชิเนื้อวากิว', desc: 'ซูชิเนื้อวากิวแผ่นใหญ่', category: 'เนื้อ / ซูชิ', mustTry: true, docRef: 'docx p.40-41', file: '601.jpg' },
-      { id: 'm602', code: '602', name: 'ซูชิแซลมอน', desc: 'ซูชิปลาดิบแซลมอน', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.42-43', file: '602.jpg' },
-      { id: 'm603', code: '603', name: 'ซูชิแซลมอนไซเกียว', desc: 'ซูชิแซลมอนหมักซอสหวานเบิร์นไฟ', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.42-43', file: '603.jpg' },
-      { id: 'm604', code: '604', name: 'ซูชิแซลมอนสไปซี่', desc: 'ซูชิแซลมอนราดซอสเผ็ด', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.42-43', file: '604.jpg' },
-      { id: 'm605', code: '605', name: 'ซูชิทูน่า', desc: 'ซูชิปลาดิบทูน่า', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.42-43', file: '605.jpg' },
-      { id: 'm606', code: '606', name: 'ซูชิเนจิโทโร่', desc: 'ซูชิเนื้อทูน่าสับ', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.42-43', file: '606.jpg' },
-      { id: 'm607', code: '607', name: 'ซูชิปลาซาบะเบิร์นไฟ', desc: 'ซูชิซาบะย่างไฟ', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.42-43', file: '607.jpg' },
-      { id: 'm608', code: '608', name: 'ซูชิกุ้งแดงญี่ปุ่นเบิร์นไฟ', desc: 'ซูชิกุ้งหวานเบิร์นไฟ', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.44-45', file: '608.jpg' },
-      { id: 'm609', code: '609', name: 'ซูชิปลาไหลญี่ปุ่น', desc: 'ซูชิปลาไหลซอสหวาน', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.44-45', file: '609.jpg' },
-      { id: 'm610', code: '610', name: 'ซูชิแซลมอนโรลเบิร์นไฟ', desc: 'โรลแซลมอนย่างไฟ', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.44-45', file: '610.jpg' },
-      { id: 'm611', code: '611', name: 'แซลมอนและฮามาจิ ซอสลาบแฮนด์โรล', desc: 'โรลสาหร่ายรสลาบ แซลมอน-ฮามาจิ', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.44-45', file: '611.jpg' },
-      { id: 'm612', code: '612', name: 'ซูชิกุ้งคริลล์', desc: 'กุนกันหน้ากุ้งจิ๋ว', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.44-45', file: '612.jpg' },
-      { id: 'm613', code: '613', name: 'มินิ ชิราชิ', desc: 'ข้าวหน้าปลาดิบรวมถ้วยเล็ก', category: 'ทะเล / ซูชิ', mustTry: false, docRef: 'docx p.46-47', file: '613.jpg' },
+      // Sushi & Roll
+      { id: '601', code: '601', category: 'เนื้อ / ซูชิ', name: 'ซูชิเนื้อวากิว', desc: 'ซูชิเนื้อวากิวแผ่นใหญ่', mustTry: true, image: '601.jpg' },
+      { id: '602', code: '602', category: 'ทะเล / ซูชิ', name: 'ซูชิแซลมอน', desc: 'ซูชิปลาดิบแซลมอน', mustTry: false, image: '602.jpg' },
+      { id: '603', code: '603', category: 'ทะเล / ซูชิ', name: 'ซูชิแซลมอนไซเกียว', desc: 'ซูชิแซลมอนหมักซอสหวานเบิร์นไฟ', mustTry: false, image: '603.jpg' },
+      { id: '604', code: '604', category: 'ทะเล / ซูชิ', name: 'ซูชิแซลมอนสไปซี่', desc: 'ซูชิแซลมอนราดซอสเผ็ด', mustTry: false, image: '604.jpg' },
+      { id: '605', code: '605', category: 'ทะเล / ซูชิ', name: 'ซูชิทูน่า', desc: 'ซูชิปลาดิบทูน่า', mustTry: false, image: '605.jpg' },
+      { id: '606', code: '606', category: 'ทะเล / ซูชิ', name: 'ซูชิเนจิโทโร่', desc: 'ซูชิเนื้อทูน่าสับ', mustTry: false, image: '606.jpg' },
+      { id: '607', code: '607', category: 'ทะเล / ซูชิ', name: 'ซูชิปลาซาบะเบิร์นไฟ', desc: 'ซูชิซาบะย่างไฟ', mustTry: false, image: '607.jpg' },
+      { id: '608', code: '608', category: 'ทะเล / ซูชิ', name: 'ซูชิกุ้งแดงญี่ปุ่นเบิร์นไฟ', desc: 'ซูชิกุ้งหวานเบิร์นไฟ', mustTry: false, image: '608.jpg' },
+      { id: '609', code: '609', category: 'ทะเล / ซูชิ', name: 'ซูชิปลาไหลญี่ปุ่น', desc: 'ซูชิปลาไหลซอสหวาน', mustTry: false, image: '609.jpg' },
+      { id: '610', code: '610', category: 'ทะเล / ซูชิ', name: 'ซูชิแซลมอนโรลเบิร์นไฟ', desc: 'โรลแซลมอนย่างไฟ', mustTry: false, image: '610.jpg' },
+      { id: '611', code: '611', category: 'ทะเล / ซูชิ', name: 'แซลมอนและฮามาจิ ซอสลาบแฮนด์โรล', desc: 'โรลสาหร่ายรสลาบแซลมอน-ฮามาจิ', mustTry: false, image: '611.jpg' },
+      { id: '612', code: '612', category: 'ทะเล / ซูชิ', name: 'ซูชิกุ้งคริลล์', desc: 'กุนกันหน้ากุ้งจิ๋ว', mustTry: false, image: '612.jpg' },
+      { id: '613', code: '613', category: 'ทะเล / ซูชิ', name: 'มินิ ชิราชิ', desc: 'ข้าวหน้าปลาดิบรวมถ้วยเล็ก', mustTry: false, image: '613.jpg' },
 
-      // Desserts A La Carte (701-706)
-      { id: 'm701', code: '701', name: 'บริยอชไข่เค็มโทสต์', desc: 'ขนมปังเนยฟูซอสไข่เค็ม', category: 'ขนม', mustTry: false, docRef: 'docx p.48-49', file: '701.jpg' },
-      { id: 'm702', code: '702', name: 'บริยอชมูสอัลมอนด์', desc: 'ขนมปังเนยฟูครีมอัลมอนด์', category: 'ขนม', mustTry: false, docRef: 'docx p.48-49', file: '702.jpg' },
-      { id: 'm703', code: '703', name: 'ช็อกโกแลตลาวา', desc: 'เค้กช็อกโกแลตไส้ไหล', category: 'ขนม', mustTry: false, docRef: 'docx p.50-51', file: '703.jpg' },
-      { id: 'm704', code: '704', name: 'ชาตรามือ เซมิเฟรตโด', desc: 'ไอติมกึ่งเค้กรสชาไทย', category: 'ขนม', mustTry: false, docRef: 'docx p.50-51', file: '704.jpg' },
-      { id: 'm705', code: '705', name: 'วาฟเฟิล', desc: 'วาฟเฟิลกรอบนอกนุ่มใน', category: 'ขนม', mustTry: false, docRef: 'docx p.50-51', file: '705.jpg' },
-      { id: 'm706', code: '706', name: 'พายแอปเปิล', desc: 'พายไส้แอปเปิลอบ', category: 'ขนม', mustTry: false, docRef: 'docx p.50-51', file: '706.jpg' },
+      // Desserts A La Carte
+      { id: '701', code: '701', category: 'ขนม', name: 'บริยอชไข่เค็มโทสต์', desc: 'ขนมปังเนยฟูซอสไข่เค็ม', mustTry: false, image: '701.jpg' },
+      { id: '702', code: '702', category: 'ขนม', name: 'บริยอชมูสอัลมอนด์', desc: 'ขนมปังเนยฟูครีมอัลมอนด์', mustTry: false, image: '702.jpg' },
+      { id: '703', code: '703', category: 'ขนม', name: 'ช็อกโกแลตลาวา', desc: 'เค้กช็อกโกแลตไส้ไหล', mustTry: false, image: '703.jpg' },
+      { id: '704', code: '704', category: 'ขนม', name: 'ชาตรามือ เซมิเฟรตโด', desc: 'ไอติมกึ่งเค้กรสชาไทย', mustTry: false, image: '704.jpg' },
+      { id: '705', code: '705', category: 'ขนม', name: 'วาฟเฟิล', desc: 'วาฟเฟิลกรอบนอกนุ่มใน', mustTry: false, image: '705.jpg' },
+      { id: '706', code: '706', category: 'ขนม', name: 'พายแอปเปิล', desc: 'พายไส้แอปเปิลอบ', mustTry: false, image: '706.jpg' },
 
-      // Serving Stations
-      { id: 's_truffle', code: '', name: 'ซุปเห็ดทรัฟเฟิลและครัวซองต์ฝรั่งเศส', desc: 'ซุปเห็ดหอมกลิ่นทรัฟเฟิลจิ้มครัวซองต์', category: 'ซุป', mustTry: true, docRef: 'docx p.54-55', file: 'truffle-soup-croissant.jpg' },
-      { id: 's_ribs', code: '', name: 'คอปเปอร์สโมคกี้พอร์คริบส์', desc: 'ซี่โครงหมูรมควัน', category: 'หมู', mustTry: false, docRef: 'docx p.56-57', file: 'copper-smoky-pork-ribs.jpg' },
-      { id: 's_oysterblade', code: '', name: 'เนื้อใบพายออสเตรเลียนรมควัน', desc: 'เนื้อใบพายรมควัน', category: 'เนื้อ', mustTry: false, docRef: 'docx p.56-57', file: 'smoked-wagyu-oyster-blade.jpg' },
-      { id: 's_knuckle', code: '', name: 'ขาหมูเยอรมัน S-Pure', desc: 'ขาหมูทอดหนังกรอบ', category: 'หมู', mustTry: false, docRef: 'docx p.56-57', file: 'german-pork-knuckle.jpg' },
-      { id: 's_porkneck', code: '', name: 'คอหมูย่าง S-Pure', desc: 'คอหมูย่าง', category: 'หมู', mustTry: false, docRef: 'docx p.56-57', file: 'spure-pork-neck.jpg' },
-      { id: 's_riverprawn', code: '', name: 'กุ้งแม่น้ำเผา', desc: 'กุ้งแม่น้ำย่าง', category: 'ทะเล', mustTry: false, docRef: 'docx p.58-59', file: 'grilled-river-prawn.jpg' },
-      { id: 's_whiteshrimp', code: '', name: 'กุ้งขาวต้ม', desc: 'กุ้งลวกจิ้มซีฟู้ด', category: 'ทะเล', mustTry: false, docRef: 'docx p.60-61', file: 'white-shrimp.jpg' },
-      { id: 's_oyster', code: '', name: 'หอยนางรม', desc: 'หอยนางรมสดตัวใหญ่', category: 'ทะเล', mustTry: true, docRef: 'docx p.60-61', file: 'fresh-oysters.jpg' },
-      { id: 's_mussel', code: '', name: 'หอยแมลงภู่นิวซีแลนด์', desc: 'หอยแมลงภู่นิวซีแลนด์ลวก', category: 'ทะเล', mustTry: false, docRef: 'docx p.60-61', file: 'nz-mussels.jpg' },
-      { id: 's_tuna_sashimi', code: '', name: 'ซาชิมิทูน่า', desc: 'ปลาดิบทูน่า', category: 'ทะเล / ซาชิมิ', mustTry: false, docRef: 'docx p.62-63', file: 'tuna-sashimi.jpg' },
-      { id: 's_crabstick', code: '', name: 'ปูอัดยักษ์เกาหลี', desc: 'ปูอัดชิ้นใหญ่', category: 'ทะเล / ซาชิมิ', mustTry: false, docRef: 'docx p.62-63', file: 'korean-crab-stick.jpg' },
-      { id: 's_seabass_sashimi', code: '', name: 'ซาชิมิปลากะพงเว็ตเอจ', desc: 'ปลาดิบปลากะพงบ่มนุ่ม', category: 'ทะเล / ซาชิมิ', mustTry: true, docRef: 'docx p.62-63', file: 'wet-aged-seabass-sashimi.jpg' },
-      { id: 's_akaebi_sashimi', code: '', name: 'ซาชิมิกุ้งแดงอาร์เจนตินา', desc: 'กุ้งดิบเนื้อหวาน', category: 'ทะเล / ซาชิมิ', mustTry: true, docRef: 'docx p.62-63', file: 'akaebi-sashimi.jpg' },
-      { id: 's_salmon_sashimi', code: '', name: 'ซาชิมิแซลมอน', desc: 'ปลาดิบแซลมอน', category: 'ทะเล / ซาชิมิ', mustTry: true, docRef: 'docx p.62-63', file: 'salmon-sashimi.jpg' },
-      { id: 's_tempura', code: '', name: 'กุ้งเทมปุระ', desc: 'กุ้งชุบแป้งทอดกรอบฟู', category: 'ทะเล / ของทอด', mustTry: false, docRef: 'docx p.64-65', file: 'shrimp-tempura.jpg' },
-      { id: 's_friedchicken', code: '', name: 'ไก่ทอด', desc: 'ไก่ทอดกรอบ', category: 'ไก่ / ของทอด', mustTry: false, docRef: 'docx p.64-65', file: 'fried-chicken.jpg' },
-      { id: 's_wedges', code: '', name: 'โปเตโต้เวจ', desc: 'มันฝรั่งทอดชิ้นหนา', category: 'ผัก / ของทอด', mustTry: false, docRef: 'docx p.66-67', file: 'potato-wedges.jpg' },
-      { id: 's_salmonkama', code: '', name: 'แก้มปลาแซลมอนย่าง', desc: 'คางแซลมอนย่างมันๆ', category: 'ทะเล / ของทอด', mustTry: false, docRef: 'docx p.66-67', file: 'salmon-kama.jpg' },
-      { id: 's_boat_wagyu', code: '', name: 'ก๋วยเตี๋ยวน้ำตกเนื้อออสเตรเลียวากิว', desc: 'ก๋วยเตี๋ยวเรือเนื้อวากิวตัวท็อป', category: 'เนื้อ / ก๋วยเตี๋ยว', mustTry: true, docRef: 'docx p.68-69', file: 'wagyu-boat-noodle.jpg' },
-      { id: 's_khaosoi_beef', code: '', name: 'ข้าวซอยแก้มวัวตุ๋น', desc: 'ข้าวซอยเนื้อแก้มวัวนุ่มๆ', category: 'เนื้อ / ก๋วยเตี๋ยว', mustTry: false, docRef: 'docx p.68-69', file: 'beef-cheek-khaosoi.jpg' },
-      { id: 's_boat_pork', code: '', name: 'ก๋วยเตี๋ยวน้ำตกหมู S-Pure', desc: 'ก๋วยเตี๋ยวเรือหมู', category: 'หมู / ก๋วยเตี๋ยว', mustTry: false, docRef: 'docx p.68-69', file: 'spure-pork-boat-noodle.jpg' },
-      { id: 's_boat_ribs', code: '', name: 'ก๋วยเตี๋ยวน้ำตกซี่โครงหมู S-Pure', desc: 'ก๋วยเตี๋ยวเรือซี่โครงหมู', category: 'หมู / ก๋วยเตี๋ยว', mustTry: false, docRef: 'docx p.68-69', file: 'spure-ribs-boat-noodle.jpg' },
-      { id: 's_khaosoi_pork', code: '', name: 'ข้าวซอยแก้มหมู', desc: 'ข้าวซอยหมูนุ่มๆ', category: 'หมู / ก๋วยเตี๋ยว', mustTry: false, docRef: 'docx p.68-69', file: 'pork-cheek-khaosoi.jpg' },
-      { id: 's_palo', code: '', name: 'ขาหมูพะโล้', desc: 'ขาหมูไข่พะโล้', category: 'หมู', mustTry: false, docRef: 'docx p.70-71', file: 'stewed-pork-knuckle.jpg' },
-      { id: 's_greencurry', code: '', name: 'แกงเขียวหวานไก่', desc: 'แกงเขียวหวานไก่', category: 'ไก่', mustTry: false, docRef: 'docx p.70-71', file: 'green-curry-chicken.jpg' },
-      { id: 's_crabcurry', code: '', name: 'ขนมจีนแกงปูใบชะพลู', desc: 'ขนมจีนน้ำยาปูหอมใบชะพลู', category: 'ทะเล', mustTry: false, docRef: 'docx p.72-73', file: 'crab-curry-noodles.jpg' },
-      { id: 's_fishcurry', code: '', name: 'ขนมจีนน้ำยากะทิ', desc: 'ขนมจีนน้ำยาปลากะทิ', category: 'ทะเล', mustTry: false, docRef: 'docx p.72-73', file: 'coconut-fish-noodles.jpg' },
-      { id: 's_fruits', code: '', name: 'ผลไม้ตามฤดูกาล', desc: 'ผลไม้สดล้างปาก', category: 'ผลไม้', mustTry: false, docRef: 'docx p.74-75', file: 'seasonal-fruits.jpg' },
-      { id: 's_crepe', code: '', name: 'เครปซูเซตต์', desc: 'เครปซอสส้มหอมๆ', category: 'ขนม', mustTry: false, docRef: 'docx p.74-75', file: 'crepe-suzette.jpg' },
-      { id: 's_matcha', code: '', name: 'มัทฉะบราวนี่', desc: 'บราวนี่ชาเขียวเข้มข้น', category: 'ขนม', mustTry: false, docRef: 'docx p.76-77', file: 'matcha-brownie.jpg' },
-      { id: 's_pannacotta', code: '', name: 'พานาคอตต้า วานิลลา', desc: 'พุดดิ้งนมสดวานิลลาซอสเบอร์รี', category: 'ขนม', mustTry: false, docRef: 'docx p.76-77', file: 'vanilla-panna-cotta.jpg' },
-      { id: 's_caramel', code: '', name: 'คอฟฟี่ครีมคาราเมล', desc: 'พุดดิ้งคาราเมลกลิ่นกาแฟ', category: 'ขนม', mustTry: false, docRef: 'docx p.78-79', file: 'coffee-creme-caramel.jpg' },
-      { id: 's_cremebrulee', code: '', name: 'เครมบูเล่', desc: 'พุดดิ้งคัสตาร์ดน้ำตาลไหม้กรอบๆ', category: 'ขนม', mustTry: true, docRef: 'docx p.78-79', file: 'creme-brulee.jpg' },
-      { id: 's_kanomkho', code: '', name: 'ขนมโค', desc: 'ขนมแป้งต้มกะทิหอมมะพร้าว', category: 'ขนม', mustTry: false, docRef: 'docx p.78-79', file: 'khanom-khok.jpg' },
+      // Serving Station: Soup & Carving
+      { id: 'truffle-soup-croissant', code: '', category: 'ซุป', name: 'ซุปเห็ดทรัฟเฟิลและครัวซองต์ฝรั่งเศส', desc: 'ซุปเห็ดหอมกลิ่นทรัฟเฟิลจิ้มครัวซองต์', mustTry: true, image: 'truffle-soup-croissant.jpg' },
+      { id: 'copper-smoky-pork-ribs', code: '', category: 'หมู', name: 'คอปเปอร์สโมคกี้พอร์คริบส์', desc: 'ซี่โครงหมูรมควัน', mustTry: false, image: 'copper-smoky-pork-ribs.jpg' },
+      { id: 'smoked-wagyu-oyster-blade', code: '', category: 'เนื้อ', name: 'เนื้อใบพายออสเตรเลียนรมควัน', desc: 'เนื้อใบพายรมควัน', mustTry: false, image: 'smoked-wagyu-oyster-blade.jpg' },
+      { id: 'german-pork-knuckle', code: '', category: 'หมู', name: 'ขาหมูเยอรมัน S-Pure', desc: 'ขาหมูทอดหนังกรอบ', mustTry: false, image: 'german-pork-knuckle.jpg' },
+      { id: 'spure-pork-neck', code: '', category: 'หมู', name: 'คอหมูย่าง S-Pure', desc: 'คอหมูย่าง', mustTry: false, image: 'spure-pork-neck.jpg' },
 
-      // Ice Cream Station (7 flavors)
-      { id: 'ic_choc', code: '', name: 'ไอศกรีมช็อกโกแลต', desc: 'ไอติมช็อกโกแลต', category: 'ขนม / ไอศกรีม', mustTry: false, docRef: 'docx p.80-81', file: 'icecream-all.jpg' },
-      { id: 'ic_pistachio', code: '', name: 'ไอศกรีมพิตาชิโอ', desc: 'ไอติมถั่วพิสตาชิโอ', category: 'ขนม / ไอศกรีม', mustTry: false, docRef: 'docx p.80-81', file: 'icecream-all.jpg' },
-      { id: 'ic_yogurt', code: '', name: 'ไอศกรีมโยเกิร์ต', desc: 'ไอติมโยเกิร์ตเปรี้ยวหวาน', category: 'ขนม / ไอศกรีม', mustTry: false, docRef: 'docx p.80-81', file: 'icecream-all.jpg' },
-      { id: 'ic_vanilla', code: '', name: 'ไอศกรีมวานิลลา', desc: 'ไอติมวานิลลา', category: 'ขนม / ไอศกรีม', mustTry: false, docRef: 'docx p.80-81', file: 'icecream-all.jpg' },
-      { id: 'ic_passion', code: '', name: 'ไอศกรีมเสาวรส', desc: 'ไอติมเสาวรสตัดเลี่ยน', category: 'ขนม / ไอศกรีม', mustTry: false, docRef: 'docx p.80-81', file: 'icecream-all.jpg' },
-      { id: 'ic_tiramisu', code: '', name: 'ไอศกรีมทีรามิสุ', desc: 'ไอติมรสกาแฟครีมชีส', category: 'ขนม / ไอศกรีม', mustTry: false, docRef: 'docx p.80-81', file: 'icecream-all.jpg' },
-      { id: 'ic_raspberry', code: '', name: 'ไอศกรีมราสเบอร์รี', desc: 'ไอติมราสเบอร์รีเปรี้ยวสดชื่น', category: 'ขนม / ไอศกรีม', mustTry: false, docRef: 'docx p.80-81', file: 'icecream-all.jpg' }
+      // Grilled River Prawn & Seafood On Ice
+      { id: 'grilled-river-prawn', code: '', category: 'ทะเล', name: 'กุ้งแม่น้ำเผา', desc: 'กุ้งแม่น้ำย่าง', mustTry: false, image: 'grilled-river-prawn.jpg' },
+      { id: 'white-shrimp', code: '', category: 'ทะเล', name: 'กุ้งขาวต้ม', desc: 'กุ้งลวกจิ้มซีฟู้ด', mustTry: false, image: 'white-shrimp.jpg' },
+      { id: 'fresh-oysters', code: '', category: 'ทะเล', name: 'หอยนางรม', desc: 'หอยนางรมสดตัวใหญ่', mustTry: true, image: 'fresh-oysters.jpg' },
+      { id: 'nz-mussels', code: '', category: 'ทะเล', name: 'หอยแมลงภู่นิวซีแลนด์', desc: 'หอยแมลงภู่นิวซีแลนด์ลวก', mustTry: false, image: 'nz-mussels.jpg' },
+
+      // Sashimi Station
+      { id: 'tuna-sashimi', code: '', category: 'ทะเล / ซาชิมิ', name: 'ซาชิมิทูน่า', desc: 'ปลาดิบทูน่า', mustTry: false, image: 'tuna-sashimi.jpg' },
+      { id: 'korean-crab-stick', code: '', category: 'ทะเล / ซาชิมิ', name: 'ปูอัดยักษ์เกาหลี', desc: 'ปูอัดชิ้นใหญ่', mustTry: false, image: 'korean-crab-stick.jpg' },
+      { id: 'wet-aged-seabass-sashimi', code: '', category: 'ทะเล / ซาชิมิ', name: 'ซาชิมิปลากะพงเว็ตเอจ', desc: 'ปลาดิบปลากะพงบ่มนุ่ม', mustTry: true, image: 'wet-aged-seabass-sashimi.jpg' },
+      { id: 'akaebi-sashimi', code: '', category: 'ทะเล / ซาชิมิ', name: 'ซาชิมิกุ้งแดงอาร์เจนตินา', desc: 'กุ้งดิบเนื้อหวาน', mustTry: true, image: 'akaebi-sashimi.jpg' },
+      { id: 'salmon-sashimi', code: '', category: 'ทะเล / ซาชิมิ', name: 'ซาชิมิแซลมอน', desc: 'ปลาดิบแซลมอน', mustTry: true, image: 'salmon-sashimi.jpg' },
+
+      // Fried Station
+      { id: 'shrimp-tempura', code: '', category: 'ทะเล / ของทอด', name: 'กุ้งเทมปุระ', desc: 'กุ้งชุบแป้งทอดกรอบฟู', mustTry: false, image: 'shrimp-tempura.jpg' },
+      { id: 'fried-chicken', code: '', category: 'ไก่ / ของทอด', name: 'ไก่ทอด', desc: 'ไก่ทอดกรอบ', mustTry: false, image: 'fried-chicken.jpg' },
+      { id: 'potato-wedges', code: '', category: 'ผัก / ของทอด', name: 'โปเตโต้เวจ', desc: 'มันฝรั่งทอดชิ้นหนา', mustTry: false, image: 'potato-wedges.jpg' },
+      { id: 'salmon-kama', code: '', category: 'ทะเล / ของทอด', name: 'แก้มปลาแซลมอนย่าง', desc: 'คางแซลมอนย่างมันๆ', mustTry: false, image: 'salmon-kama.jpg' },
+
+      // Noodle Station
+      { id: 'wagyu-boat-noodle', code: '', category: 'เนื้อ / ก๋วยเตี๋ยว', name: 'ก๋วยเตี๋ยวน้ำตกเนื้อออสเตรเลียวากิว', desc: 'ก๋วยเตี๋ยวเรือเนื้อวากิวตัวท็อป', mustTry: true, image: 'wagyu-boat-noodle.jpg' },
+      { id: 'beef-cheek-khaosoi', code: '', category: 'เนื้อ / ก๋วยเตี๋ยว', name: 'ข้าวซอยแก้มวัวตุ๋น', desc: 'ข้าวซอยเนื้อแก้มวัวนุ่มๆ', mustTry: false, image: 'beef-cheek-khaosoi.jpg' },
+      { id: 'spure-pork-boat-noodle', code: '', category: 'หมู / ก๋วยเตี๋ยว', name: 'ก๋วยเตี๋ยวน้ำตกหมู S-Pure', desc: 'ก๋วยเตี๋ยวเรือหมู', mustTry: false, image: 'spure-pork-boat-noodle.jpg' },
+      { id: 'spure-ribs-boat-noodle', code: '', category: 'หมู / ก๋วยเตี๋ยว', name: 'ก๋วยเตี๋ยวน้ำตกซี่โครงหมู S-Pure', desc: 'ก๋วยเตี๋ยวเรือซี่โครงหมู', mustTry: false, image: 'spure-ribs-boat-noodle.jpg' },
+      { id: 'pork-cheek-khaosoi', code: '', category: 'หมู / ก๋วยเตี๋ยว', name: 'ข้าวซอยแก้มหมู', desc: 'ข้าวซอยหมูนุ่มๆ', mustTry: false, image: 'pork-cheek-khaosoi.jpg' },
+
+      // Hot Dish Station
+      { id: 'stewed-pork-knuckle', code: '', category: 'หมู', name: 'ขาหมูพะโล้', desc: 'ขาหมูไข่พะโล้', mustTry: false, image: 'stewed-pork-knuckle.jpg' },
+      { id: 'green-curry-chicken', code: '', category: 'ไก่', name: 'แกงเขียวหวานไก่', desc: 'แกงเขียวหวานไก่', mustTry: false, image: 'green-curry-chicken.jpg' },
+      { id: 'crab-curry-noodles', code: '', category: 'ทะเล', name: 'ขนมจีนแกงปูใบชะพลู', desc: 'ขนมจีนน้ำยาปูหอมใบชะพลู', mustTry: false, image: 'crab-curry-noodles.jpg' },
+      { id: 'coconut-fish-noodles', code: '', category: 'ทะเล', name: 'ขนมจีนน้ำยากะทิ', desc: 'ขนมจีนน้ำยาปลากะทิ', mustTry: false, image: 'coconut-fish-noodles.jpg' },
+
+      // Desserts Station
+      { id: 'seasonal-fruits', code: '', category: 'ผลไม้', name: 'ผลไม้ตามฤดูกาล', desc: 'ผลไม้สดล้างปาก', mustTry: false, image: 'seasonal-fruits.jpg' },
+      { id: 'crepe-suzette', code: '', category: 'ขนม', name: 'เครปซูเซตต์', desc: 'เครปซอสส้มหอมๆ', mustTry: false, image: 'crepe-suzette.jpg' },
+      { id: 'matcha-brownie', code: '', category: 'ขนม', name: 'มัทฉะบราวนี่', desc: 'บราวนี่ชาเขียวเข้มข้น', mustTry: false, image: 'matcha-brownie.jpg' },
+      { id: 'vanilla-panna-cotta', code: '', category: 'ขนม', name: 'พานาคอตต้า วานิลลา', desc: 'พุดดิ้งนมสดวานิลลาซอสเบอร์รี', mustTry: false, image: 'vanilla-panna-cotta.jpg' },
+      { id: 'coffee-creme-caramel', code: '', category: 'ขนม', name: 'คอฟฟี่ครีมคาราเมล', desc: 'พุดดิ้งคาราเมลกลิ่นกาแฟ', mustTry: false, image: 'coffee-creme-caramel.jpg' },
+      { id: 'creme-brulee', code: '', category: 'ขนม', name: 'เครมบูเล่', desc: 'พุดดิ้งคัสตาร์ดน้ำตาลไหม้กรอบๆ', mustTry: true, image: 'creme-brulee.jpg' },
+      { id: 'khanom-khok', code: '', category: 'ขนม', name: 'ขนมโค', desc: 'ขนมแป้งต้มกะทิหอมมะพร้าว', mustTry: false, image: 'khanom-khok.jpg' },
+
+      // Ice Cream 7 flavors
+      { id: 'icecream-chocolate', code: '', category: 'ขนม / ไอศกรีม', name: 'ไอศกรีมช็อกโกแลต', desc: 'ไอติมช็อกโกแลต', mustTry: false, image: 'icecream-all.jpg' },
+      { id: 'icecream-pistachio', code: '', category: 'ขนม / ไอศกรีม', name: 'ไอศกรีมพิตาชิโอ', desc: 'ไอติมถั่วพิสตาชิโอ', mustTry: false, image: 'icecream-all.jpg' },
+      { id: 'icecream-yogurt', code: '', category: 'ขนม / ไอศกรีม', name: 'ไอศกรีมโยเกิร์ต', desc: 'ไอติมโยเกิร์ตเปรี้ยวหวาน', mustTry: false, image: 'icecream-all.jpg' },
+      { id: 'icecream-vanilla', code: '', category: 'ขนม / ไอศกรีม', name: 'ไอศกรีมวานิลลา', desc: 'ไอติมวานิลลา', mustTry: false, image: 'icecream-all.jpg' },
+      { id: 'icecream-passionfruit', code: '', category: 'ขนม / ไอศกรีม', name: 'ไอศกรีมเสาวรส', desc: 'ไอติมเสาวรสตัดเลี่ยน', mustTry: false, image: 'icecream-all.jpg' },
+      { id: 'icecream-tiramisu', code: '', category: 'ขนม / ไอศกรีม', name: 'ไอศกรีมทีรามิสุ', desc: 'ไอติมรสกาแฟครีมชีส', mustTry: false, image: 'icecream-all.jpg' },
+      { id: 'icecream-raspberry', code: '', category: 'ขนม / ไอศกรีม', name: 'ไอศกรีมราสเบอร์รี', desc: 'ไอติมราสเบอร์รีเปรี้ยวสดชื่น', mustTry: false, image: 'icecream-all.jpg' },
     ];
 
-    const STORAGE_KEY = 'copper_buffet_checklist_2026_v1';
-    const PROFILES_STORAGE_KEY = 'copper_buffet_profiles_2026_v1';
-
-    let profilesStore = loadProfilesStore();
-    let userState = getCurrentProfileState();
+    const STORAGE_KEY = 'copper_menu_checklist_v2';
+    const IMAGE_BASE_PATH = 'images/';
     let currentView = 'grid';
-    let uploadTargetId = null;
-    let imageBasePath = 'images/';
-    let localFolderMap = {};
-    let toastTimer = null;
+    let uploadingItemId = null;
 
-    function loadProfilesStore() {
+    let store = {
+      activeProfileId: 'default',
+      profiles: {
+        default: { name: 'ของฉัน', data: {} }
+      }
+    };
+
+    function loadStore() {
       try {
-        const raw = localStorage.getItem(PROFILES_STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0 && parsed.data) {
-            return parsed;
+          if (parsed && parsed.profiles && Object.keys(parsed.profiles).length > 0) {
+            store = parsed;
+            if (!store.profiles[store.activeProfileId]) {
+              store.activeProfileId = Object.keys(store.profiles)[0];
+            }
           }
         }
-      } catch (e) {}
-
-      // Migrate legacy single-user state if available
-      let legacyData = {};
-      try {
-        const oldRaw = localStorage.getItem(STORAGE_KEY);
-        if (oldRaw) legacyData = JSON.parse(oldRaw) || {};
-      } catch (e) {}
-
-      const defaultStore = {
-        activeId: 'p_default',
-        profiles: [{ id: 'p_default', name: 'ของฉัน' }],
-        data: { p_default: legacyData }
-      };
-      try {
-        localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(defaultStore));
-      } catch (e) {}
-      return defaultStore;
-    }
-
-    function saveProfilesStore() {
-      try {
-        localStorage.setItem(PROFILES_STORAGE_KEY, JSON.stringify(profilesStore));
       } catch (e) {
-        showToast('พื้นที่จัดเก็บเต็ม ไม่สามารถบันทึกรูปขนาดใหญ่ได้');
+        console.warn('Could not load store:', e);
       }
     }
 
-    function getCurrentProfile() {
-      return profilesStore.profiles.find((p) => p.id === profilesStore.activeId) || profilesStore.profiles[0];
-    }
-
-    function getCurrentProfileState() {
-      const profile = getCurrentProfile();
-      if (!profilesStore.data[profile.id]) {
-        profilesStore.data[profile.id] = {};
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        console.warn('Could not save store:', e);
       }
-      return profilesStore.data[profile.id];
     }
 
-    function saveState() {
-      const profile = getCurrentProfile();
-      profilesStore.data[profile.id] = userState;
-      saveProfilesStore();
+    function getActiveProfile() {
+      return store.profiles[store.activeProfileId] || { name: 'ของฉัน', data: {} };
     }
 
-    function switchProfile(id) {
-      if (profilesStore.activeId === id) return;
-      profilesStore.activeId = id;
-      userState = getCurrentProfileState();
-      saveProfilesStore();
-      renderProfiles();
-      updateStats();
-      render();
-      const profile = getCurrentProfile();
-      showToast('สลับไปที่โปรไฟล์: ' + profile.name);
+    function getItemState(itemId) {
+      const profile = getActiveProfile();
+      if (!profile.data[itemId]) {
+        profile.data[itemId] = { want: false, eaten: false, repeat: false, note: '', customImg: '' };
+      }
+      return profile.data[itemId];
+    }
+
+    function getImageSrc(item) {
+      const st = getItemState(item.id);
+      if (st.customImg) return st.customImg;
+      return IMAGE_BASE_PATH + item.image;
+    }
+
+    function fallbackImg(name) {
+      const text = encodeURIComponent(name.slice(0, 14));
+      return `https://placehold.co/600x400/f5e9dc/814426?text=${text}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function updateStats() {
+      const profile = getActiveProfile();
+      let want = 0, eaten = 0, repeat = 0;
+      MENU_ITEMS.forEach((item) => {
+        const st = profile.data[item.id];
+        if (!st) return;
+        if (st.want) want++;
+        if (st.eaten) eaten++;
+        if (st.repeat) repeat++;
+      });
+      document.getElementById('stat-total').textContent = MENU_ITEMS.length;
+      document.getElementById('stat-want').textContent = want;
+      document.getElementById('stat-eaten').textContent = eaten;
+      document.getElementById('stat-repeat').textContent = repeat;
     }
 
     function renderProfiles() {
-      const tabs = document.getElementById('profile-tabs');
-      if (!tabs) return;
-      tabs.innerHTML = profilesStore.profiles.map((p) => {
-        const isActive = p.id === profilesStore.activeId;
-        return `<button
-          type="button"
-          onclick="switchProfile('${p.id}')"
-          class="shrink-0 whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 ${isActive ? 'bg-charcoal-900 text-copper-200 border-charcoal-900 shadow-sm' : 'bg-cream-50 text-charcoal-800 border-copper-200 hover:bg-copper-50'}"
-        >${escapeHtml(p.name)}</button>`;
+      const container = document.getElementById('profile-pills');
+      if (!container) return;
+      const ids = Object.keys(store.profiles);
+      container.innerHTML = ids.map((id) => {
+        const p = store.profiles[id];
+        const active = id === store.activeProfileId;
+        return `
+          <div class="inline-flex items-center shrink-0 rounded-xl border transition ${
+            active
+              ? 'bg-charcoal-900 text-white border-charcoal-900 shadow-sm'
+              : 'bg-cream-50 text-charcoal-800 border-copper-200 hover:bg-cream-100'
+          }">
+            <button type="button" data-select-profile="${id}" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap">
+              ${escapeHtml(p.name)}
+            </button>
+            ${ids.length > 1 ? `
+              <button type="button" data-delete-profile="${id}" title="ลบโปรไฟล์นี้" class="pr-2.5 pl-1 py-1.5 text-xs opacity-60 hover:opacity-100 transition">
+                ✕
+              </button>
+            ` : ''}
+          </div>
+        `;
       }).join('');
 
-      const delBtn = document.getElementById('btn-delete-profile');
-      if (delBtn) {
-        if (profilesStore.profiles.length > 1) {
-          delBtn.classList.remove('hidden');
-        } else {
-          delBtn.classList.add('hidden');
+      container.querySelectorAll('[data-select-profile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          store.activeProfileId = btn.dataset.selectProfile;
+          saveStore();
+          renderProfiles();
+          updateStats();
+          render();
+        });
+      });
+
+      container.querySelectorAll('[data-delete-profile]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const delId = btn.dataset.deleteProfile;
+          if (Object.keys(store.profiles).length <= 1) return;
+          delete store.profiles[delId];
+          if (store.activeProfileId === delId) {
+            store.activeProfileId = Object.keys(store.profiles)[0];
+          }
+          saveStore();
+          renderProfiles();
+          updateStats();
+          render();
+          showToast('ลบโปรไฟล์แล้ว');
+        });
+      });
+    }
+
+    function populateCategories() {
+      const select = document.getElementById('category-filter');
+      const cats = Array.from(new Set(MENU_ITEMS.map((i) => i.category)));
+      select.innerHTML = '<option value="all">หมวด: ทั้งหมด</option>' +
+        cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+
+    function getFilteredItems() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+      const status = document.getElementById('status-filter').value;
+      const profile = getActiveProfile();
+
+      return MENU_ITEMS.filter((item) => {
+        if (cat !== 'all' && item.category !== cat) return false;
+        if (q) {
+          const hay = `${item.code} ${item.name} ${item.desc} ${item.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-      }
-    }
-
-    function openAddProfileModal() {
-      const input = document.getElementById('new-profile-name');
-      input.value = '';
-      const modal = document.getElementById('add-profile-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closeAddProfileModal() {
-      const modal = document.getElementById('add-profile-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmAddProfile() {
-      const input = document.getElementById('new-profile-name');
-      const name = input.value.trim();
-      if (!name) {
-        showToast('กรุณาใส่ชื่อโปรไฟล์ก่อนครับ');
-        input.focus();
-        return;
-      }
-      const newId = 'p_' + Date.now();
-      profilesStore.profiles.push({ id: newId, name });
-      profilesStore.data[newId] = {};
-      profilesStore.activeId = newId;
-      userState = profilesStore.data[newId];
-      saveProfilesStore();
-      closeAddProfileModal();
-      renderProfiles();
-      updateStats();
-      render();
-      showToast('สร้างโปรไฟล์ "' + name + '" แล้ว');
-    }
-
-    function deleteCurrentProfile() {
-      if (profilesStore.profiles.length <= 1) return;
-      const current = getCurrentProfile();
-      profilesStore.profiles = profilesStore.profiles.filter((p) => p.id !== current.id);
-      delete profilesStore.data[current.id];
-      profilesStore.activeId = profilesStore.profiles[0].id;
-      userState = getCurrentProfileState();
-      saveProfilesStore();
-      renderProfiles();
-      updateStats();
-      render();
-      showToast('ลบโปรไฟล์ "' + current.name + '" แล้ว');
-    }
-
-    function getItemState(id) {
-      if (!userState[id]) {
-        userState[id] = { want: false, eaten: false, repeat: false, note: '', image: '' };
-      }
-      return userState[id];
+        const st = profile.data[item.id] || {};
+        if (status === 'mustTry' && !item.mustTry) return false;
+        if (status === 'want' && !st.want) return false;
+        if (status === 'eaten' && !st.eaten) return false;
+        if (status === 'repeat' && !st.repeat) return false;
+        if (status === 'notEaten' && st.eaten) return false;
+        return true;
+      });
     }
 
     function escapeHtml(str) {
@@ -633,62 +582,30 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/"/g, '&quot;');
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('opacity-0', 'translate-y-2');
-      el.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-2');
-        el.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
+    function toggleStatus(itemId, key) {
+      const st = getItemState(itemId);
+      st[key] = !st[key];
+      saveStore();
+      updateStats();
+      render();
     }
 
-    function getCategoryMeta(cat) {
-      if (cat.includes('ไอศกรีม')) return { emoji: '🍨', badge: 'bg-pink-50 text-pink-700 border-pink-200' };
-      if (cat.includes('ขนม')) return { emoji: '🍰', badge: 'bg-rose-50 text-rose-700 border-rose-200' };
-      if (cat.includes('ซูชิ') || cat.includes('ซาชิมิ')) return { emoji: '🍣', badge: 'bg-red-50 text-red-700 border-red-200' };
-      if (cat.includes('ทะเล')) return { emoji: '🦐', badge: 'bg-sky-50 text-sky-700 border-sky-200' };
-      if (cat.includes('เนื้อ')) return { emoji: '🥩', badge: 'bg-amber-50 text-amber-800 border-amber-200' };
-      if (cat.includes('หมู')) return { emoji: '🍖', badge: 'bg-orange-50 text-orange-800 border-orange-200' };
-      if (cat.includes('แกะ')) return { emoji: '🐑', badge: 'bg-stone-100 text-stone-700 border-stone-300' };
-      if (cat.includes('เป็ด')) return { emoji: '🦆', badge: 'bg-yellow-50 text-yellow-800 border-yellow-200' };
-      if (cat.includes('ไก่')) return { emoji: '🍗', badge: 'bg-amber-50 text-amber-700 border-amber-200' };
-      if (cat.includes('ซุป')) return { emoji: '🍲', badge: 'bg-orange-50 text-orange-700 border-orange-200' };
-      if (cat.includes('ส้มตำ') || cat.includes('ยำ')) return { emoji: '🌶️', badge: 'bg-red-50 text-red-700 border-red-200' };
-      if (cat.includes('พาสต้า')) return { emoji: '🍝', badge: 'bg-yellow-50 text-yellow-800 border-yellow-200' };
-      if (cat.includes('ผลไม้')) return { emoji: '🍉', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-      return { emoji: '🍽️', badge: 'bg-copper-50 text-copper-700 border-copper-200' };
+    function updateNote(itemId, value) {
+      const st = getItemState(itemId);
+      st.note = value;
+      saveStore();
     }
 
-    function resolveImageSrc(item) {
-      const st = getItemState(item.id);
-      if (st.image) return st.image;
-      if (item.file && localFolderMap[item.file.toLowerCase()]) {
-        return localFolderMap[item.file.toLowerCase()];
-      }
-      if (item.file) {
-        const base = imageBasePath.trim();
-        const normalizedBase = base && !base.endsWith('/') ? base + '/' : base;
-        return normalizedBase + item.file;
-      }
-      return '';
-    }
-
-    function openLightbox(id) {
-      const item = MENU_DATA.find((m) => m.id === id);
-      if (!item) return;
-      const src = resolveImageSrc(item);
-      if (!src) return;
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-title').textContent = (item.code ? '#' + item.code + ' ' : '') + item.name;
-      document.getElementById('lightbox-desc').textContent = item.desc;
+    function openLightbox(item) {
       const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      img.src = getImageSrc(item);
+      img.onerror = () => { img.src = fallbackImg(item.name); };
+      document.getElementById('lightbox-title').textContent = (item.code ? `#${item.code} ` : '') + item.name;
+      document.getElementById('lightbox-subtitle').textContent = `${item.category} • ${item.desc}`;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -699,393 +616,222 @@
       modal.classList.remove('flex');
     }
 
-    function downloadJsonMapping() {
-      const base = imageBasePath.trim();
-      const normalizedBase = base && !base.endsWith('/') ? base + '/' : base;
-      const mapping = MENU_DATA.map((item) => ({
-        id: item.id,
-        code: item.code || null,
-        mustTry: item.mustTry,
-        category: item.category,
-        name: item.name,
-        desc: item.desc,
-        imageFilename: item.file,
-        imagePath: normalizedBase + item.file
-      }));
-      const blob = new Blob([JSON.stringify(mapping, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'copper_menu_image_mapping.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('ดาวน์โหลดไฟล์ JSON Mapping แล้ว');
-    }
-
-    function populateCategoryFilter() {
-      const select = document.getElementById('category-filter');
-      const categories = Array.from(new Set(MENU_DATA.map((m) => m.category))).sort((a, b) => a.localeCompare(b, 'th'));
-      categories.forEach((cat) => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        select.appendChild(opt);
-      });
-    }
-
-    function getFilteredItems() {
-      const q = document.getElementById('search-input').value.trim().toLowerCase();
-      const cat = document.getElementById('category-filter').value;
-      const status = document.getElementById('status-filter').value;
-
-      return MENU_DATA.filter((item) => {
-        if (cat !== 'all' && item.category !== cat) return false;
-        const st = getItemState(item.id);
-        if (status === 'mustTry' && !item.mustTry) return false;
-        if (status === 'want' && !st.want) return false;
-        if (status === 'eaten' && !st.eaten) return false;
-        if (status === 'repeat' && !st.repeat) return false;
-        if (status === 'notEaten' && st.eaten) return false;
-
-        if (q) {
-          const hay = (item.code + ' ' + item.name + ' ' + item.desc + ' ' + item.category + ' ' + (st.note || '')).toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function updateStats() {
-      let want = 0;
-      let eaten = 0;
-      let repeat = 0;
-      MENU_DATA.forEach((item) => {
-        const st = getItemState(item.id);
-        if (st.want) want++;
-        if (st.eaten) eaten++;
-        if (st.repeat) repeat++;
-      });
-      document.getElementById('stat-total').textContent = MENU_DATA.length;
-      document.getElementById('stat-want').textContent = want;
-      document.getElementById('stat-eaten').textContent = eaten;
-      document.getElementById('stat-repeat').textContent = repeat;
-    }
-
-    function toggleFlag(id, key) {
-      const st = getItemState(id);
-      st[key] = !st[key];
-      saveState();
-      updateStats();
-      render();
-    }
-
-    function updateNote(id, value) {
-      const st = getItemState(id);
-      st.note = value;
-      saveState();
-    }
-
-    function triggerImageUpload(id) {
-      uploadTargetId = id;
-      document.getElementById('image-upload-input').click();
-    }
-
-    function removeImage(id) {
-      const st = getItemState(id);
-      st.image = '';
-      saveState();
-      render();
-      showToast('คืนค่าเป็นรูปจากโฟลเดอร์แล้ว');
-    }
-
-    function renderGrid(items) {
-      const grid = document.getElementById('grid-container');
-      grid.innerHTML = items.map((item) => {
-        const st = getItemState(item.id);
-        const meta = getCategoryMeta(item.category);
-        const mustTryRing = item.mustTry ? 'ring-2 ring-amber-400/70 bg-amber-50/30' : 'bg-white';
-        const imgSrc = resolveImageSrc(item);
-        const hasManualImg = !!st.image;
-
-        const imageBlock = `
-          <div class="relative w-full h-44 bg-gradient-to-br from-cream-100 to-copper-50 border-b border-copper-100 overflow-hidden group">
-            <img
-              src="${escapeHtml(imgSrc)}"
-              alt="${escapeHtml(item.name)}"
-              loading="lazy"
-              onclick="openLightbox('${item.id}')"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              class="w-full h-full object-cover cursor-zoom-in transition duration-300 group-hover:scale-105"
-            />
-            <button
-              type="button"
-              onclick="triggerImageUpload('${item.id}')"
-              style="display:none;"
-              class="w-full h-full flex-col items-center justify-center gap-1.5 text-copper-700 hover:bg-copper-100/60 transition"
-            >
-              <span class="text-3xl">${meta.emoji}</span>
-              <span class="text-[11px] font-medium text-copper-700">${escapeHtml(item.file || '')}</span>
-              <span class="text-[10px] text-copper-600/80">+ กดเพื่อแนบรูปเมนูนี้เอง</span>
-            </button>
-            <div class="absolute top-2 right-2 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition no-print">
-              <button onclick="triggerImageUpload('${item.id}')" title="เปลี่ยนรูปเมนูนี้" class="bg-black/60 hover:bg-copper-600 text-white rounded-full p-1.5 transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/></svg>
-              </button>
-              ${hasManualImg ? `<button onclick="removeImage('${item.id}')" title="คืนค่าเป็นรูปจากโฟลเดอร์" class="bg-black/60 hover:bg-red-600 text-white rounded-full p-1.5 transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>` : ''}
-            </div>
-          </div>`;
-
-        return `
-          <article class="rounded-2xl border border-copper-200/80 shadow-sm overflow-hidden flex flex-col ${mustTryRing}">
-            ${imageBlock}
-            <div class="p-3.5 flex-1 flex flex-col gap-2">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${item.mustTry ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-400 text-charcoal-950 text-[10px] font-bold">★ ห้ามพลาด</span>' : ''}
-                  ${item.code ? `<span class="px-1.5 py-0.5 rounded-md bg-charcoal-900 text-copper-200 text-[10px] font-mono font-semibold">#${escapeHtml(item.code)}</span>` : ''}
-                  <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-medium ${meta.badge}">${escapeHtml(item.category)}</span>
-                </div>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-charcoal-900 leading-snug">${escapeHtml(item.name)}</h3>
-                <p class="text-xs text-charcoal-800/65 mt-0.5">${escapeHtml(item.desc)}</p>
-              </div>
-
-              <div class="mt-auto pt-2 flex items-center gap-1.5">
-                <button onclick="toggleFlag('${item.id}', 'want')" class="flex-1 py-1.5 rounded-lg text-xs font-medium border transition ${st.want ? 'bg-amber-500 border-amber-500 text-white' : 'bg-cream-50 border-copper-200 text-charcoal-800 hover:bg-amber-50'}">อยากกิน</button>
-                <button onclick="toggleFlag('${item.id}', 'eaten')" class="flex-1 py-1.5 rounded-lg text-xs font-medium border transition ${st.eaten ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-cream-50 border-copper-200 text-charcoal-800 hover:bg-emerald-50'}">กินแล้ว</button>
-                <button onclick="toggleFlag('${item.id}', 'repeat')" class="flex-1 py-1.5 rounded-lg text-xs font-medium border transition ${st.repeat ? 'bg-copper-600 border-copper-600 text-white' : 'bg-cream-50 border-copper-200 text-charcoal-800 hover:bg-copper-50'}">ต้องซ้ำ</button>
-              </div>
-
-              <input
-                type="text"
-                value="${escapeHtml(st.note)}"
-                oninput="updateNote('${item.id}', this.value)"
-                placeholder="บันทึกส่วนตัว..."
-                class="w-full px-2.5 py-1.5 rounded-lg border border-copper-200/80 bg-cream-50 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-copper-400"
-              />
-            </div>
-          </article>`;
-      }).join('');
-    }
-
-    function renderTable(items) {
-      const tbody = document.getElementById('table-body');
-      tbody.innerHTML = items.map((item) => {
-        const st = getItemState(item.id);
-        const meta = getCategoryMeta(item.category);
-        const rowBg = item.mustTry ? 'bg-amber-50/70' : 'hover:bg-cream-50';
-        const imgSrc = resolveImageSrc(item);
-
-        const thumbHtml = `
-          <div class="relative w-24 h-16 rounded overflow-hidden border border-copper-200 bg-cream-50 flex items-center justify-center">
-            <img
-              src="${escapeHtml(imgSrc)}"
-              alt="${escapeHtml(item.name)}"
-              loading="lazy"
-              onclick="openLightbox('${item.id}')"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              class="w-full h-full object-cover cursor-zoom-in"
-            />
-            <button
-              type="button"
-              onclick="triggerImageUpload('${item.id}')"
-              style="display:none;"
-              class="no-print w-full h-full flex-col items-center justify-center text-[9px] text-copper-700 hover:bg-copper-100/60 transition px-1 text-center"
-            >
-              <span class="text-sm leading-none">${meta.emoji}</span>
-              <span class="truncate w-full">${escapeHtml(item.file || '')}</span>
-            </button>
-          </div>`;
-
-        return `
-          <tr class="${rowBg}">
-            <td class="py-2 px-2.5 text-center font-bold text-amber-500 text-base">${item.mustTry ? '★' : ''}</td>
-            <td class="py-2 px-3">${thumbHtml}</td>
-            <td class="py-2 px-2.5 text-center font-mono text-xs font-semibold text-charcoal-800">${item.code ? escapeHtml(item.code) : '–'}</td>
-            <td class="py-2 px-3">
-              <div class="font-semibold text-charcoal-900">${escapeHtml(item.name)}</div>
-              <div class="text-xs text-charcoal-800/60">${escapeHtml(item.desc)}</div>
-            </td>
-            <td class="py-2 px-3 text-xs"><span class="px-2 py-0.5 rounded-md border ${meta.badge}">${escapeHtml(item.category)}</span></td>
-            <td class="py-2 px-2 text-center">
-              <input type="checkbox" ${st.want ? 'checked' : ''} onchange="toggleFlag('${item.id}', 'want')" class="w-4 h-4 accent-amber-500 cursor-pointer" />
-            </td>
-            <td class="py-2 px-2 text-center">
-              <input type="checkbox" ${st.eaten ? 'checked' : ''} onchange="toggleFlag('${item.id}', 'eaten')" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-            </td>
-            <td class="py-2 px-2 text-center">
-              <input type="checkbox" ${st.repeat ? 'checked' : ''} onchange="toggleFlag('${item.id}', 'repeat')" class="w-4 h-4 accent-copper-600 cursor-pointer" />
-            </td>
-            <td class="py-2 px-3">
-              <input
-                type="text"
-                value="${escapeHtml(st.note)}"
-                oninput="updateNote('${item.id}', this.value)"
-                placeholder="จดบันทึก..."
-                class="w-full px-2 py-1 rounded border border-copper-200 bg-cream-50 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-copper-400"
-              />
-            </td>
-          </tr>`;
-      }).join('');
-    }
-
     function render() {
       const items = getFilteredItems();
-      document.getElementById('visible-count').textContent = items.length;
       const emptyState = document.getElementById('empty-state');
       const gridContainer = document.getElementById('grid-container');
-      const tableWrapper = document.getElementById('table-wrapper');
+      const tableContainer = document.getElementById('table-container');
 
-      if (items.length === 0) {
+      if (!items.length) {
         emptyState.classList.remove('hidden');
         gridContainer.classList.add('hidden');
-        tableWrapper.classList.add('hidden');
+        tableContainer.classList.add('hidden');
         return;
       }
-
       emptyState.classList.add('hidden');
-      renderGrid(items);
-      renderTable(items);
 
       if (currentView === 'grid') {
         gridContainer.classList.remove('hidden');
-        tableWrapper.classList.add('hidden');
+        tableContainer.classList.add('hidden');
+        gridContainer.innerHTML = items.map((item) => {
+          const st = getItemState(item.id);
+          const imgSrc = getImageSrc(item);
+          return `
+            <article class="bg-white rounded-2xl border ${item.mustTry ? 'border-amber-300 ring-1 ring-amber-200/70' : 'border-copper-200/80'} shadow-sm overflow-hidden flex flex-col print-break-inside-avoid">
+              <div class="relative aspect-[4/3] bg-cream-100 overflow-hidden cursor-zoom-in" data-zoom="${item.id}">
+                <img
+                  src="${imgSrc}"
+                  alt="${escapeHtml(item.name)}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${fallbackImg(item.name)}';"
+                  class="w-full h-full object-cover transition duration-300 hover:scale-105"
+                />
+                <button
+                  type="button"
+                  data-upload="${item.id}"
+                  title="เปลี่ยนรูปภาพเมนูนี้"
+                  class="no-print absolute top-2 right-2 w-8 h-8 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-sm transition"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="p-3 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  ${item.mustTry ? '<span class="px-2 py-0.5 rounded-md bg-amber-400 text-charcoal-900 text-[11px] font-bold">★ ห้ามพลาด</span>' : ''}
+                  ${item.code ? `<span class="px-2 py-0.5 rounded-md bg-charcoal-900 text-white text-[11px] font-bold">#${escapeHtml(item.code)}</span>` : ''}
+                  <span class="px-2 py-0.5 rounded-md bg-copper-50 text-copper-700 border border-copper-200/70 text-[11px] font-medium">${escapeHtml(item.category)}</span>
+                </div>
+                <h3 class="font-bold text-charcoal-900 text-sm leading-snug">${escapeHtml(item.name)}</h3>
+                <p class="text-xs text-copper-700/80 mt-0.5 mb-3">${escapeHtml(item.desc)}</p>
+
+                <div class="mt-auto space-y-2">
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button
+                      type="button"
+                      data-toggle="${item.id}" data-key="want"
+                      class="py-1.5 px-1 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                        st.want
+                          ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                          : 'bg-cream-50 text-charcoal-800 border-copper-200 hover:bg-amber-50'
+                      }"
+                    >อยากกิน</button>
+                    <button
+                      type="button"
+                      data-toggle="${item.id}" data-key="eaten"
+                      class="py-1.5 px-1 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                        st.eaten
+                          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                          : 'bg-cream-50 text-charcoal-800 border-copper-200 hover:bg-emerald-50'
+                      }"
+                    >กินแล้ว</button>
+                    <button
+                      type="button"
+                      data-toggle="${item.id}" data-key="repeat"
+                      class="py-1.5 px-1 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                        st.repeat
+                          ? 'bg-copper-600 text-white border-copper-600 shadow-sm'
+                          : 'bg-cream-50 text-charcoal-800 border-copper-200 hover:bg-copper-50'
+                      }"
+                    >ต้องซ้ำ</button>
+                  </div>
+                  <input
+                    type="text"
+                    data-note="${item.id}"
+                    value="${escapeHtml(st.note)}"
+                    placeholder="บันทึกส่วนตัว..."
+                    class="w-full px-3 py-1.5 rounded-xl border border-copper-200/80 bg-cream-50 text-base sm:text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
+                  />
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
       } else {
         gridContainer.classList.add('hidden');
-        tableWrapper.classList.remove('hidden');
+        tableContainer.classList.remove('hidden');
+        const tbody = document.getElementById('table-body');
+        tbody.innerHTML = items.map((item) => {
+          const st = getItemState(item.id);
+          const imgSrc = getImageSrc(item);
+          return `
+            <tr class="${item.mustTry ? 'bg-amber-50/60' : 'hover:bg-cream-50/70'}">
+              <td class="px-3 py-2 text-center font-bold text-amber-500 text-base">${item.mustTry ? '★' : ''}</td>
+              <td class="px-3 py-2">
+                <img
+                  src="${imgSrc}"
+                  alt="${escapeHtml(item.name)}"
+                  loading="lazy"
+                  data-zoom="${item.id}"
+                  onerror="this.onerror=null;this.src='${fallbackImg(item.name)}';"
+                  class="w-20 h-14 object-cover rounded-lg border border-copper-200 cursor-zoom-in"
+                />
+              </td>
+              <td class="px-3 py-2 text-center font-bold text-charcoal-900">${item.code ? escapeHtml(item.code) : '–'}</td>
+              <td class="px-3 py-2">
+                <div class="font-semibold text-charcoal-900">${escapeHtml(item.name)}</div>
+                <div class="text-xs text-copper-700/80">${escapeHtml(item.desc)}</div>
+              </td>
+              <td class="px-3 py-2 text-xs text-copper-800">${escapeHtml(item.category)}</td>
+              <td class="px-3 py-2 text-center">
+                <button type="button" data-toggle="${item.id}" data-key="want" class="w-8 h-8 rounded-lg border font-bold transition ${st.want ? 'bg-amber-500 text-white border-amber-500' : 'bg-cream-50 border-copper-200 text-transparent hover:border-amber-400'}">✓</button>
+              </td>
+              <td class="px-3 py-2 text-center">
+                <button type="button" data-toggle="${item.id}" data-key="eaten" class="w-8 h-8 rounded-lg border font-bold transition ${st.eaten ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-cream-50 border-copper-200 text-transparent hover:border-emerald-400'}">✓</button>
+              </td>
+              <td class="px-3 py-2 text-center">
+                <button type="button" data-toggle="${item.id}" data-key="repeat" class="w-8 h-8 rounded-lg border font-bold transition ${st.repeat ? 'bg-copper-600 text-white border-copper-600' : 'bg-cream-50 border-copper-200 text-transparent hover:border-copper-400'}">✓</button>
+              </td>
+              <td class="px-3 py-2">
+                <input
+                  type="text"
+                  data-note="${item.id}"
+                  value="${escapeHtml(st.note)}"
+                  placeholder="บันทึก..."
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-copper-200 bg-cream-50 text-base sm:text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-copper-400"
+                />
+              </td>
+            </tr>
+          `;
+        }).join('');
       }
-    }
 
-    // Event Listeners
-    document.getElementById('search-input').addEventListener('input', render);
-    document.getElementById('category-filter').addEventListener('change', render);
-    document.getElementById('status-filter').addEventListener('change', render);
+      // Bind item actions
+      document.querySelectorAll('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toggleStatus(btn.dataset.toggle, btn.dataset.key);
+        });
+      });
 
-    document.getElementById('btn-view-grid').addEventListener('click', () => {
-      currentView = 'grid';
-      document.getElementById('btn-view-grid').className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-charcoal-900 text-white shadow-sm';
-      document.getElementById('btn-view-table').className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-charcoal-800 hover:bg-white/70';
-      render();
-    });
+      document.querySelectorAll('[data-note]').forEach((input) => {
+        input.addEventListener('input', () => {
+          updateNote(input.dataset.note, input.value);
+        });
+      });
 
-    document.getElementById('btn-view-table').addEventListener('click', () => {
-      currentView = 'table';
-      document.getElementById('btn-view-table').className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition bg-charcoal-900 text-white shadow-sm';
-      document.getElementById('btn-view-grid').className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition text-charcoal-800 hover:bg-white/70';
-      render();
-    });
+      document.querySelectorAll('[data-zoom]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-upload]')) return;
+          const item = MENU_ITEMS.find((i) => i.id === el.dataset.zoom);
+          if (item) openLightbox(item);
+        });
+      });
 
-    document.getElementById('image-upload-input').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !uploadTargetId) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const st = getItemState(uploadTargetId);
-        st.image = ev.target.result;
-        saveState();
-        render();
-        showToast('บันทึกรูปภาพเรียบร้อย');
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    // Optional toolbar buttons (safely checked in case removed from header)
-    const btnPrint = document.getElementById('btn-print');
-    if (btnPrint) btnPrint.addEventListener('click', () => window.print());
-
-    const btnPickFolder = document.getElementById('btn-pick-folder');
-    if (btnPickFolder) {
-      btnPickFolder.addEventListener('click', () => {
-        document.getElementById('folder-upload-input').click();
+      document.querySelectorAll('[data-upload]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          uploadingItemId = btn.dataset.upload;
+          document.getElementById('single-image-input').click();
+        });
       });
     }
 
-    document.getElementById('folder-upload-input').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      Object.values(localFolderMap).forEach((url) => URL.revokeObjectURL(url));
-      localFolderMap = {};
-      let loadedCount = 0;
-      files.forEach((f) => {
-        if (f.type.startsWith('image/') || /\.(jpg|jpeg|png|webp)$/i.test(f.name)) {
-          localFolderMap[f.name.toLowerCase()] = URL.createObjectURL(f);
-          loadedCount++;
+    function encodeShareData(profile) {
+      const compact = {};
+      Object.entries(profile.data || {}).forEach(([id, st]) => {
+        if (st.want || st.eaten || st.repeat || (st.note && st.note.trim())) {
+          compact[id] = [
+            st.want ? 1 : 0,
+            st.eaten ? 1 : 0,
+            st.repeat ? 1 : 0,
+            st.note || ''
+          ];
         }
       });
-      const badge = document.getElementById('folder-loaded-badge');
-      badge.textContent = 'โหลดรูปจากเครื่องแล้ว ' + loadedCount + ' ไฟล์';
-      badge.classList.remove('hidden');
-      render();
-      showToast('โหลดรูปอาหารจากโฟลเดอร์แล้ว ' + loadedCount + ' ไฟล์');
-      e.target.value = '';
-    });
-
-    document.getElementById('image-base-path').addEventListener('input', (e) => {
-      imageBasePath = e.target.value;
-      render();
-    });
-
-    const btnDownloadJson = document.getElementById('btn-download-json');
-    if (btnDownloadJson) btnDownloadJson.addEventListener('click', downloadJsonMapping);
-
-    // Lightbox Close Handlers
-    document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
-    document.getElementById('lightbox-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'lightbox-modal') closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-
-    // Reset Modal Handlers
-    const resetModal = document.getElementById('reset-modal');
-    const btnReset = document.getElementById('btn-reset');
-    if (btnReset) {
-      btnReset.addEventListener('click', () => {
-        const current = getCurrentProfile();
-        document.getElementById('reset-profile-name').textContent = current.name;
-        resetModal.classList.remove('hidden');
-        resetModal.classList.add('flex');
-      });
-    }
-    document.getElementById('btn-cancel-reset').addEventListener('click', () => {
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-    });
-    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-      const current = getCurrentProfile();
-      userState = {};
-      profilesStore.data[current.id] = {};
-      saveProfilesStore();
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-      updateStats();
-      render();
-      showToast('ล้างข้อมูลโปรไฟล์ "' + current.name + '" เรียบร้อย');
-    });
-
-    // Profile Share Link Encoder/Decoder (Share bookmark via URL hash)
-    function encodeSharePayload(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
-      let binary = '';
-      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const payload = { n: profile.name, d: compact };
+      const jsonStr = JSON.stringify(payload);
+      return btoa(unescape(encodeURIComponent(jsonStr)));
     }
 
-    function decodeSharePayload(str) {
-      let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-      while (base64.length % 4) base64 += '=';
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
+    function importShareHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#share=')) return;
+      try {
+        const b64 = hash.slice(7);
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const payload = JSON.parse(jsonStr);
+        if (!payload || !payload.n || !payload.d) return;
+        const newId = 'shared_' + Date.now();
+        const data = {};
+        Object.entries(payload.d).forEach(([id, arr]) => {
+          data[id] = {
+            want: !!arr[0],
+            eaten: !!arr[1],
+            repeat: !!arr[2],
+            note: arr[3] || '',
+            customImg: ''
+          };
+        });
+        store.profiles[newId] = { name: payload.n + ' (แชร์)', data };
+        store.activeProfileId = newId;
+        saveStore();
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        showToast(`นำเข้าโปรไฟล์ "${payload.n}" เรียบร้อยแล้ว`);
+      } catch (e) {
+        console.warn('Invalid share link:', e);
+      }
     }
 
     function copyTextFallback(text) {
@@ -1097,79 +843,83 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('คัดลอกลิงก์แชร์โปรไฟล์แล้ว! ส่งต่อได้ทันที');
+        showToast('คัดลอกลิงก์แชร์แล้ว ส่งเข้า LINE ได้เลย!');
       } catch (e) {
-        showToast('ไม่สามารถคัดลอกลิงก์อัตโนมัติได้');
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
       }
-      ta.remove();
+      document.body.removeChild(ta);
     }
 
-    function shareCurrentProfile() {
-      const current = getCurrentProfile();
-      const compact = {};
-      Object.keys(userState).forEach((id) => {
-        const st = userState[id];
-        if (!st) return;
-        const entry = {};
-        if (st.want) entry.w = 1;
-        if (st.eaten) entry.e = 1;
-        if (st.repeat) entry.r = 1;
-        if (st.note && st.note.trim()) entry.n = st.note.trim();
-        if (Object.keys(entry).length > 0) compact[id] = entry;
-      });
-      const encoded = encodeSharePayload({ name: current.name, d: compact });
-      const shareUrl = window.location.origin + window.location.pathname + '#share=' + encoded;
-      copyTextFallback(shareUrl);
-    }
+    // Event bindings
+    document.getElementById('search-input').addEventListener('input', render);
+    document.getElementById('category-filter').addEventListener('change', render);
+    document.getElementById('status-filter').addEventListener('change', render);
 
-    function importSharedProfileFromHash() {
-      const hash = window.location.hash || '';
-      if (!hash.startsWith('#share=')) return;
-      try {
-        const payload = decodeSharePayload(hash.slice(7));
-        if (!payload || !payload.name || !payload.d) return;
-        const importedData = {};
-        Object.keys(payload.d).forEach((id) => {
-          const e = payload.d[id];
-          importedData[id] = {
-            want: !!e.w,
-            eaten: !!e.e,
-            repeat: !!e.r,
-            note: e.n || '',
-            image: ''
-          };
-        });
-        const newId = 'p_' + Date.now();
-        const displayName = payload.name + ' (แชร์)';
-        profilesStore.profiles.push({ id: newId, name: displayName });
-        profilesStore.data[newId] = importedData;
-        profilesStore.activeId = newId;
-        userState = profilesStore.data[newId];
-        saveProfilesStore();
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-        showToast('นำเข้า Bookmark "' + displayName + '" เรียบร้อย');
-      } catch (e) {
-        showToast('ลิงก์แชร์ไม่ถูกต้องหรือข้อมูลเสียหาย');
+    document.getElementById('btn-view-grid').addEventListener('click', () => {
+      currentView = 'grid';
+      document.getElementById('btn-view-grid').className = 'px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-charcoal-900 text-white shadow-sm whitespace-nowrap';
+      document.getElementById('btn-view-table').className = 'px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-charcoal-800 hover:bg-white/70 whitespace-nowrap';
+      render();
+    });
+
+    document.getElementById('btn-view-table').addEventListener('click', () => {
+      currentView = 'table';
+      document.getElementById('btn-view-table').className = 'px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-charcoal-900 text-white shadow-sm whitespace-nowrap';
+      document.getElementById('btn-view-grid').className = 'px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-charcoal-800 hover:bg-white/70 whitespace-nowrap';
+      render();
+    });
+
+    document.getElementById('btn-add-profile').addEventListener('click', () => {
+      const name = prompt('ตั้งชื่อ Bookmark / โปรไฟล์ใหม่ (เช่น แฟน, เพื่อน, คุณแม่):');
+      if (!name || !name.trim()) return;
+      const newId = 'p_' + Date.now();
+      store.profiles[newId] = { name: name.trim(), data: {} };
+      store.activeProfileId = newId;
+      saveStore();
+      renderProfiles();
+      updateStats();
+      render();
+      showToast(`สร้างโปรไฟล์ "${name.trim()}" แล้ว`);
+    });
+
+    document.getElementById('btn-share-profile').addEventListener('click', () => {
+      const profile = getActiveProfile();
+      const encoded = encodeShareData(profile);
+      const url = window.location.origin + window.location.pathname + '#share=' + encoded;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('คัดลอกลิงก์แชร์แล้ว ส่งเข้า LINE ได้เลย!'))
+          .catch(() => copyTextFallback(url));
+      } else {
+        copyTextFallback(url);
       }
-    }
-
-    // Profile Modal Handlers
-    document.getElementById('btn-share-profile').addEventListener('click', shareCurrentProfile);
-    document.getElementById('btn-add-profile').addEventListener('click', openAddProfileModal);
-    document.getElementById('btn-cancel-add-profile').addEventListener('click', closeAddProfileModal);
-    document.getElementById('btn-confirm-add-profile').addEventListener('click', confirmAddProfile);
-    document.getElementById('new-profile-name').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') confirmAddProfile();
     });
-    document.getElementById('add-profile-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'add-profile-modal') closeAddProfileModal();
-    });
-    document.getElementById('btn-delete-profile').addEventListener('click', deleteCurrentProfile);
 
-    // Initialize App
-    importSharedProfileFromHash();
+    document.getElementById('single-image-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !uploadingItemId) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const st = getItemState(uploadingItemId);
+        st.customImg = ev.target.result;
+        saveStore();
+        render();
+        showToast('เปลี่ยนรูปภาพเมนูเรียบร้อยแล้ว');
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox-modal') closeLightbox();
+    });
+
+    // Init
+    loadStore();
+    importShareHash();
+    populateCategories();
     renderProfiles();
-    populateCategoryFilter();
     updateStats();
     render();
   </script>
